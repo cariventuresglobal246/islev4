@@ -1,0 +1,773 @@
+import React, { useEffect, useMemo, useState } from "react";
+import jsPDF from "jspdf";
+import axios from "axios";
+import ProgressTab from "./ProgressTab";
+import { X, Calendar as CalIcon, Clock, MapPin } from 'lucide-react';
+
+export default function MyTrip({ S, accessToken }) {
+  const ROOT_BASE = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/g, "");
+  const ONBOARDING_BASE = ROOT_BASE.endsWith("/api") ? `${ROOT_BASE}/tourism-onboarding` : `${ROOT_BASE}/api/tourism-onboarding`;
+  const ENTITIES_BASE = ROOT_BASE.endsWith("/api") ? `${ROOT_BASE}/tourism-entities` : `${ROOT_BASE}/api/tourism-entities`;
+  const TOURIST_BASE = ROOT_BASE.endsWith("/api") ? `${ROOT_BASE}/tourist` : `${ROOT_BASE}/api/tourist`;
+
+  // --- 1. STATE ---
+  const [tripId, setTripId] = useState(null);
+  const [onboardingId, setOnboardingId] = useState(null);
+  const [tripDates, setTripDates] = useState({ start: null, end: null }); 
+  
+  // Baseline Data (From Database)
+  const [baseTasks, setBaseTasks] = useState([]);
+  
+  // Unified State (Board & Visual Tracker)
+  const [tasks, setTasks] = useState([]);
+  const [budget, setBudget] = useState({ base_spent: 0, spent: 0, total: 0, currency: 'USD', categories: [] });
+  
+  const [accommodationState, setAccommodationState] = useState({
+    name: "Loading...",
+    sub: "",
+    location: "",
+    note: "",
+  });
+  const [accommodationStatus, setAccommodationStatus] = useState("Pending");
+
+  const [travelerType, setTravelerType] = useState("tourist");
+
+  // ✅ Shared Activities & Personal Tips
+  const [activeGroupId, setActiveGroupId] = useState(
+    localStorage.getItem("activeGroupId") || null
+  );
+  const [sharedGroupActivities, setSharedGroupActivities] = useState([]);
+  const [tipsActivities, setTipsActivities] = useState([]);
+  const [chatActivities, setChatActivities] = useState([]);
+
+  // Calendar Interaction State
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [isDayModalOpen, setIsDayModalOpen] = useState(false);
+
+  const accommodation = useMemo(() => accommodationState, [accommodationState]);
+  const isLocalTraveler = travelerType === "local";
+  const pageTitle = isLocalTraveler ? "My Activities" : "My Trip";
+  const progressTitle = isLocalTraveler ? "Activities Progress" : "Trip Progress";
+  const stayTitle = isLocalTraveler ? "Staycation" : "Accommodation";
+
+  // --- 2. FETCH BASE DATA ---
+  useEffect(() => {
+    let mounted = true;
+
+    const fetchTripData = async () => {
+      try {
+        const res = await axios.get(`${ONBOARDING_BASE}/trip`, {
+            withCredentials: true,
+            headers: { 'Authorization': `Bearer ${accessToken}` }
+        });
+
+        const data = res.data;
+        let rootData = data;
+        if (Array.isArray(rootData)) rootData = rootData.length > 0 ? rootData[0] : null;
+
+        if (!rootData || (!rootData.trip && !rootData.found)) {
+            if (mounted) setAccommodationState(prev => ({ ...prev, name: "No Trip Data Found" }));
+            return;
+        }
+
+        const tripObj = rootData.trip || rootData; 
+
+        const onboardingIdValue =
+          rootData.onboarding_id ||
+          rootData.onboardingId ||
+          tripObj.onboarding_id ||
+          tripObj.onboardingId ||
+          tripObj.id ||
+          rootData.id ||
+          null;
+          
+        const travelerTypeValue = rootData.travelerType || tripObj.travelerType || rootData.traveler_type || tripObj.traveler_type || "tourist";
+        if (mounted) setTravelerType(String(travelerTypeValue || "tourist"));
+        const accObj = rootData.accommodation || tripObj;
+        const budgetObj = rootData.budget || {};
+
+        const stayListingId =
+          rootData.stayListingId ||
+          rootData.stay_listing_id ||
+          tripObj.stayListingId ||
+          tripObj.stay_listing_id ||
+          null;
+
+        const fetchBookingStatus = async () => {
+          if (!stayListingId) return "Pending";
+          try {
+            const resBookings = await axios.get(
+              `${ENTITIES_BASE}/accommodationprovider_bookings`,
+              {
+                withCredentials: true,
+                headers: { Authorization: `Bearer ${accessToken}` },
+                params: { listing_id: stayListingId },
+              }
+            );
+            const rows = resBookings.data?.data || [];
+            const booking = Array.isArray(rows) ? rows[0] : rows;
+            return booking?.confirmed === true ? "Booked" : "Pending";
+          } catch (e) {
+            console.warn("Could not fetch accommodation booking status", e);
+            return "Pending";
+          }
+        };
+        
+        const dbTasks = rootData.tasks || [];
+
+        const rawActivities =
+            rootData.selectedActivities ||
+            rootData.selected_activities ||
+            (rootData.onboarding ? (rootData.onboarding.selectedActivities || rootData.onboarding.selected_activities) : null) ||
+            [];
+        
+        const onboardingActivities = rawActivities.map((act, idx) => ({
+            id: act.id || act.activity_id || `onb-act-${idx}`,
+            title: act.title || act.name || "Activity",
+            priority: "Normal",
+            column: "Activities To Do",
+            subtasks: [],
+            recurring: false,
+            timeboxMins: Number(act.duration_minutes || act.durationMins || 0) || 0,
+            scheduledDate: act.scheduled_date || act.scheduledDate || null,
+            scheduledTime: act.scheduled_time || act.scheduledTime || null,
+            cost: Number(act.cost || act.price || act.base_price || 0),
+            isBooking: true,
+            isFromOnboarding: true,
+            _raw: act
+        }));
+
+        const allBaseTasks = [...dbTasks, ...onboardingActivities];
+        const status = await fetchBookingStatus();
+
+        if (mounted) {
+            if (tripObj && tripObj.id) setTripId(tripObj.id);
+            setOnboardingId(onboardingIdValue);
+            
+            setTripDates({
+                start: tripObj.start_date,
+                end: tripObj.end_date
+            });
+
+            setBaseTasks(allBaseTasks);
+            
+            setBudget({
+                base_spent: Number(budgetObj.spent) || 0,
+                spent: Number(budgetObj.spent) || 0,
+                total: Number(budgetObj.total) || 0,
+                currency: budgetObj.currency || 'USD',
+                categories: budgetObj.categories || [],
+            });
+
+            const rawName = accObj.stay_option || accObj.name;
+            const finalName = accObj.title || rawName || "No Hotel Selected";
+
+            setAccommodationState({
+                name: finalName,
+                sub: accObj.sub || "Details unavailable",
+                location: accObj.location || tripObj.destination_country || "Barbados",
+                note: accObj.reservation_code ? `Res: ${accObj.reservation_code}` : "",
+            });
+            setAccommodationStatus(status);
+        }
+      } catch (err) {
+        console.error("Error fetching trip:", err);
+        if (mounted) setAccommodationState(prev => ({ ...prev, name: "Error loading data" }));
+      }
+    };
+
+    if (accessToken) fetchTripData();
+    return () => { mounted = false; };
+  }, [accessToken]);
+
+  // Keep activeGroupId in sync
+  useEffect(() => {
+    const onStorage = () => {
+      setActiveGroupId(localStorage.getItem("activeGroupId") || null);
+    };
+    const onActiveGroupChanged = () => {
+      setActiveGroupId(localStorage.getItem("activeGroupId") || null);
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("active_group_changed", onActiveGroupChanged);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("active_group_changed", onActiveGroupChanged);
+    };
+  }, []);
+
+  // Load ALL Shared Activities via Direct Supabase query
+  useEffect(() => {
+    let mounted = true;
+
+    const loadScheduledActivities = async () => {
+      if (!accessToken) return;
+
+      try {
+        const params = new URLSearchParams();
+        if (activeGroupId) params.set("group_id", activeGroupId);
+        if (onboardingId) params.set("onboarding_id", onboardingId);
+
+        const fetchSharedDirect = async () => {
+          if (!activeGroupId) return { data: { activities: [] } };
+          try {
+            return await axios.get(`${TOURIST_BASE}/shared-activities?group_id=${activeGroupId}`, {
+              withCredentials: true,
+              headers: { Authorization: `Bearer ${accessToken}` },
+            });
+          } catch (e) {
+            console.error("Fetch shared activities failed:", e);
+            return { data: { activities: [] } };
+          }
+        };
+
+        const [resShared, resTripTips, resPersonalTips, resChatScoped, resChatPersonal] = await Promise.all([
+          fetchSharedDirect(), 
+          onboardingId
+            ? axios.get(`${TOURIST_BASE}/activities-scheduled/tips?onboarding_id=${onboardingId}`, { withCredentials: true, headers: { Authorization: `Bearer ${accessToken}` } })
+            : Promise.resolve({ data: { activities: [] } }),
+          axios.get(`${TOURIST_BASE}/activities-scheduled/tips`, { withCredentials: true, headers: { Authorization: `Bearer ${accessToken}` } }),
+          axios.get(
+            `${TOURIST_BASE}/activities-scheduled/chat${
+              activeGroupId
+                ? `?group_id=${activeGroupId}`
+                : onboardingId
+                  ? `?onboarding_id=${onboardingId}`
+                  : ''
+            }`,
+            { withCredentials: true, headers: { Authorization: `Bearer ${accessToken}` } }
+          ),
+          axios.get(`${TOURIST_BASE}/activities-scheduled/chat`, { withCredentials: true, headers: { Authorization: `Bearer ${accessToken}` } })
+        ]);
+
+        if (mounted) {
+          const parseData = (data) => {
+             if (typeof data === 'string') {
+                 try { return JSON.parse(data); } catch { return []; }
+             }
+             return Array.isArray(data) ? data : [];
+          };
+
+          const safeShared = parseData(resShared.data?.activities);
+          const safeTripTips = parseData(resTripTips.data?.activities);
+          const safePersonalTips = parseData(resPersonalTips.data?.activities);
+          const safeChatScoped = parseData(resChatScoped.data?.activities);
+          const safeChatPersonal = parseData(resChatPersonal.data?.activities);
+
+          const mergedChat = [...safeChatScoped];
+          const chatIds = new Set(mergedChat.map((x) => String(x?.id || x?.activity_id || x?.task_id || x?.place_id || '')));
+          for (const c of safeChatPersonal) {
+            const cid = String(c?.id || c?.activity_id || c?.task_id || c?.place_id || '');
+            if (!cid || !chatIds.has(cid)) {
+              mergedChat.push(c);
+              if (cid) chatIds.add(cid);
+            }
+          }
+
+          const allTips = [...safeTripTips];
+          const tripTipIds = new Set(allTips.map(t => String(t.id)));
+          for (const pt of safePersonalTips) {
+              if (!tripTipIds.has(String(pt.id))) {
+                  allTips.push(pt);
+              }
+          }
+
+          setSharedGroupActivities(safeShared);
+          setTipsActivities(allTips);
+          setChatActivities(mergedChat);
+        }
+      } catch (e) {
+        console.warn("Failed to load scheduled activities/tips", e);
+      }
+    };
+
+    loadScheduledActivities();
+    const interval = setInterval(loadScheduledActivities, 30000); 
+    return () => {
+      mounted = false;
+      clearInterval(interval);
+    };
+  }, [accessToken, activeGroupId, onboardingId, TOURIST_BASE]);
+
+  // ✅ UNIFIED TASK PIPELINE & AUTO-COMPLETE (WITH BULLETPROOF ID MERGING)
+  useEffect(() => {
+    const now = new Date();
+    const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+    const parseActivityDate = (rawStart, explicitDate, explicitTime) => {
+        let dateStr = explicitDate || null;
+        let timeStr = explicitTime || null;
+
+        if (!dateStr && rawStart) {
+            if (typeof rawStart === 'string' && rawStart.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                dateStr = rawStart;
+            } else {
+                try {
+                    const d = new Date(rawStart);
+                    if (!isNaN(d.getTime())) {
+                        const y = d.getFullYear();
+                        const m = String(d.getMonth() + 1).padStart(2, '0');
+                        const day = String(d.getDate()).padStart(2, '0');
+                        dateStr = `${y}-${m}-${day}`;
+                        
+                        if (!timeStr && String(rawStart).includes("T")) {
+                            timeStr = String(d.getHours()).padStart(2, '0') + ":" + String(d.getMinutes()).padStart(2, '0');
+                        }
+                    }
+                } catch(e) {}
+            }
+        }
+        return { dateStr, timeStr };
+    };
+
+    const checkIsComplete = (dateStr, timeStr, rawStart) => {
+        if (rawStart && typeof rawStart === 'string' && rawStart.includes("T")) {
+            const d = new Date(rawStart);
+            if (!isNaN(d.getTime())) return d <= now;
+        }
+        if (dateStr) {
+            if (dateStr < todayStr) return true;
+            if (dateStr === todayStr && timeStr) {
+                const parts = timeStr.split(':');
+                if (parts.length >= 2) {
+                    const tDate = new Date();
+                    tDate.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+                    return tDate <= now;
+                }
+            }
+        }
+        return false;
+    };
+
+    const processList = (list, typeFlags) => {
+        return (list || []).map((a, idx) => {
+            const rawStart = a?.starts_at || a?.start_at || a?.when || a?.scheduled_date || a?.scheduledDate || null;
+            const { dateStr, timeStr } = parseActivityDate(rawStart, a?.scheduled_date || a?.scheduledDate, a?.time || a?.scheduled_time || a?.scheduledTime);
+            
+            let currentColumn = a?.column || "Activities To Do";
+            const cost = Number(a?.cost || a?.price || a?.base_price || a?.estimated_cost || 0);
+            
+            const isComplete = checkIsComplete(dateStr, timeStr, rawStart);
+
+            if (isComplete && currentColumn !== "Completed") {
+                currentColumn = "Completed";
+                
+                const taskId = a?.id || a?.activity_id;
+
+                // ✅ Auto-log spending for shared/chat/tips if they automatically complete
+                if (cost > 0 && onboardingId) {
+                    axios.post(`${TOURIST_BASE}/trips/${onboardingId}/spending`, {
+                        amount: cost,
+                        description: a?.title || a?.name || "Activity",
+                        activity_id: taskId,
+                        category: a?.category || "Activity"
+                    }, { withCredentials: true, headers: { 'Authorization': `Bearer ${accessToken}` } })
+                    .catch(e => console.warn("Failed to auto-log spending:", e));
+                }
+
+                if (taskId && !a.isFromOnboarding && !typeFlags.isSharedActivity && !typeFlags.isTip && !typeFlags.isChatActivity) {
+                     axios.patch(`${ONBOARDING_BASE}/tasks/${taskId}`,
+                        { column_name: "Completed" }, 
+                        { withCredentials: true, headers: { 'Authorization': `Bearer ${accessToken}` } }
+                    ).catch(e => console.warn("Could not auto-sync task completion", e));
+                }
+            }
+
+            return {
+                id: a?.id || a?.activity_id || a?.task_id || a?.place_id || `${typeFlags.prefix}_${idx}`,
+                title: a?.title || a?.name || a?.attraction_name || "Activity",
+                priority: a?.priority || "Normal",
+                column: currentColumn,
+                subtasks: a?.subtasks || [],
+                recurring: false,
+                timeboxMins: Number(a?.duration_minutes || a?.durationMins || 0) || 0,
+                scheduledDate: dateStr,
+                scheduledTime: timeStr,
+                cost: cost,
+                isBooking: a?.isBooking || !!typeFlags.isBooking || (a?.title || "").toLowerCase().includes("booking") || (a?.name || "").toLowerCase().includes("booking"),
+                _raw: a,
+                ...typeFlags,
+                isFromOnboarding: a?.isFromOnboarding || false
+            };
+        });
+    };
+
+    const finalBase = processList(baseTasks, { prefix: 'base' });
+    const finalShared = processList(sharedGroupActivities, { isSharedActivity: true, prefix: 'shared' });
+    const finalTips = processList(tipsActivities, { isTip: true, prefix: 'tip' });
+    const finalChat = processList(chatActivities, { isChatActivity: true, isBooking: true, prefix: 'chat' });
+
+    const merged = [...finalBase, ...finalShared, ...finalTips, ...finalChat];
+    
+    // OVERWRITE PREFERENCE: Chat Bookings & Shared Activities trump raw Onboarding data if IDs clash
+    const uniqueMap = new Map();
+    
+    for (const t of merged) {
+        const strId = String(t.id);
+        if (!uniqueMap.has(strId)) {
+            uniqueMap.set(strId, t);
+        } else {
+            if (t.isChatActivity || t.isSharedActivity) {
+                uniqueMap.set(strId, t);
+            }
+        }
+    }
+
+    setTasks(Array.from(uniqueMap.values()));
+  }, [baseTasks, sharedGroupActivities, tipsActivities, chatActivities, ONBOARDING_BASE, TOURIST_BASE, onboardingId, accessToken]);
+
+
+  // ✅ DYNAMIC SMART BUDGET TRACKER & DB SYNC
+  useEffect(() => {
+    const completedTasksCostSum = tasks.reduce((sum, t) => {
+      return t.column === "Completed" ? sum + (t.cost || 0) : sum;
+    }, 0);
+
+    const calculatedSpent = (budget.base_spent || 0) + completedTasksCostSum;
+
+    if (budget.spent !== calculatedSpent) {
+      
+      setBudget(prev => ({
+        ...prev,
+        spent: calculatedSpent
+      }));
+
+      // Updates the core budget total
+      if (onboardingId) {
+        axios.patch(`${TOURIST_BASE}/trips/${onboardingId}/budget`, 
+          { spent: calculatedSpent }, 
+          { withCredentials: true, headers: { 'Authorization': `Bearer ${accessToken}` } }
+        ).catch(e => console.warn("Failed to sync budget to DB:", e));
+      }
+    }
+  }, [tasks, budget.base_spent, budget.spent, onboardingId, TOURIST_BASE, accessToken]);
+
+
+  // --- 4. HELPERS & ACTIONS ---
+  const parseLocalDate = (dateStr) => {
+    if (!dateStr) return null;
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    }
+    return new Date(dateStr);
+  };
+
+  const handleDateClick = (dateStr) => {
+    setSelectedDate(dateStr);
+    setIsDayModalOpen(true);
+  };
+
+  const tasksForSelectedDate = useMemo(() => {
+    if (!selectedDate || !tasks.length) return [];
+    return tasks
+      .filter((t) => t.scheduledDate === selectedDate)
+      .slice()
+      .sort((a, b) => {
+        const ta = a.scheduledTime || "";
+        const tb = b.scheduledTime || "";
+        return ta.localeCompare(tb);
+      });
+  }, [selectedDate, tasks]);
+
+  const tripProgress = useMemo(() => {
+    if (!tasks.length) return 0;
+    const completedCount = tasks.filter((t) => t.column === "Completed").length;
+    return Math.round((completedCount / tasks.length) * 100);
+  }, [tasks]);
+
+  const budgetStatus = useMemo(() => {
+    const spent = Number(budget.spent || 0);
+    const total = Math.max(1, Number(budget.total || 0));
+    return { 
+        remaining: Math.max(0, total - spent), 
+        pct: Math.max(0, Math.min(100, Math.round((spent / total) * 100))), 
+        underOver: spent <= total ? "Under budget" : "Over budget", 
+        spent 
+    };
+  }, [budget]);
+
+  const kanbanColumns = ["Planning", "Activities To Do", "Completed"];
+
+  // ✅ MANUAL MOVE LOGIC WITH ITEMISED SPENDING TRACKING
+  const moveTask = async (taskId, nextColumn) => {
+    setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, column: nextColumn } : t)));
+    
+    try {
+        const taskObj = tasks.find(t => t.id === taskId);
+        
+        // Automatically log to trip_spending if manually moved to "Completed"
+        if (nextColumn === "Completed" && taskObj && taskObj.cost > 0 && onboardingId) {
+            axios.post(`${TOURIST_BASE}/trips/${onboardingId}/spending`, {
+                amount: taskObj.cost,
+                description: taskObj.title,
+                activity_id: taskObj.id,
+                category: taskObj.category || "Activity"
+            }, { withCredentials: true, headers: { 'Authorization': `Bearer ${accessToken}` } })
+            .catch(e => console.warn("Failed to log spending to DB:", e));
+        }
+
+        if (taskObj && !taskObj.isFromOnboarding && !taskObj.isSharedActivity && !taskObj.isTip && !taskObj.isChatActivity) {
+            await axios.patch(`${ONBOARDING_BASE}/tasks/${taskId}`,
+                { column_name: nextColumn }, 
+                { withCredentials: true, headers: { 'Authorization': `Bearer ${accessToken}` } }
+            );
+        }
+    } catch (e) { 
+        console.warn("Could not save move", e); 
+    }
+  };
+
+  const downloadOfflinePack = () => {
+    const doc = new jsPDF({ unit: "pt", format: "a4" });
+    doc.text("ISLE AI — Offline Trip Pack", 40, 40);
+    let y = 70;
+    
+    tasks.forEach(t => {
+        doc.text(`[ ] ${t.title} (${t.scheduledDate || 'No Date'})`, 40, y);
+        y += 20;
+    });
+    
+    doc.save("isleai_offline_pack.pdf");
+  };
+
+  // --- 5. COMPONENT: Day Details Modal ---
+  const DayDetailsModal = () => {
+    if (!isDayModalOpen) return null;
+
+    const displayDate = parseLocalDate(selectedDate)?.toLocaleDateString("en-US", { 
+        weekday: 'long', month: 'long', day: 'numeric' 
+    });
+
+    return (
+      <div style={{
+        position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(2px)', animation: 'fade-in 0.2s'
+      }} onClick={() => setIsDayModalOpen(false)}>
+        <div style={{
+          backgroundColor: 'white', width: '90%', maxWidth: '400px', borderRadius: '16px',
+          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+          overflow: 'hidden', animation: 'scale-up 0.2s'
+        }} onClick={e => e.stopPropagation()}>
+          
+          <div style={{ padding: '16px', borderBottom: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#1e293b' }}>Itinerary</h3>
+              <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>{displayDate}</p>
+            </div>
+            <button onClick={() => setIsDayModalOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8' }}>
+              <X size={20} />
+            </button>
+          </div>
+
+          <div style={{ padding: '16px', maxHeight: '60vh', overflowY: 'auto' }}>
+            {tasksForSelectedDate.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '20px', color: '#94a3b8' }}>
+                <CalIcon size={32} style={{ marginBottom: 8, opacity: 0.5 }} />
+                <p>No activities scheduled for this day.</p>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {tasksForSelectedDate.map(task => (
+                  <div key={task.id} style={{
+                    padding: '12px', 
+                    borderRadius: '10px', 
+                    border: task.isSharedActivity ? '1px solid #93c5fd' : '1px solid #e2e8f0', 
+                    backgroundColor: task.column === 'Completed' ? '#f0fdf4' : (task.isSharedActivity ? '#f8fafc' : '#fff')
+                  }}>
+                    <div style={{ fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+                        {task.isSharedActivity && "👥 "} 
+                        {task.title}
+                    </div>
+                    <div style={{ display: 'flex', gap: '8px', fontSize: '12px', color: '#64748b' }}>
+                       {task.scheduledTime && (
+                         <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                           <Clock size={12} /> {task.scheduledTime}
+                         </span>
+                       )}
+                       {task.timeboxMins > 0 && (
+                         <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                           <Clock size={12} /> {task.timeboxMins}m
+                         </span>
+                       )}
+                       <span style={{display:'flex', alignItems:'center', gap:4}}><MapPin size={12} /> {task.isSharedActivity ? 'Group Event' : 'Activity'}</span>
+                    </div>
+                    {task.cost > 0 && (
+                        <div style={{ marginTop: '8px', fontSize: '12px', fontWeight: 600, color: '#10b981' }}>
+                            Cost: ${task.cost.toFixed(2)}
+                        </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // --- 6. RENDER ---
+  return (
+    <>
+      <DayDetailsModal />
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, marginBottom: 20 }}>
+        <div>
+          <h2 style={S.h2}>{pageTitle}</h2>
+          <p style={S.p}>
+            {tripDates.start && tripDates.end
+              ? `${new Date(tripDates.start).toLocaleDateString()} – ${new Date(tripDates.end).toLocaleDateString()}`
+              : "Ongoing details"}
+          </p>
+        </div>
+        {!isLocalTraveler && (
+          <div style={S.card}>
+            <h3 style={{ ...S.h3, fontSize: "1rem", marginBottom: 5 }}>{stayTitle}</h3>
+            <p style={{ ...S.p, margin: 0, fontWeight: "600" }}>{accommodation.name}</p>
+            {accommodation.location && (
+              <p style={{ ...S.p, margin: 0, fontSize: "0.85rem" }}>{accommodation.location}</p>
+            )}
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 5 }}>
+              <span style={{
+                  padding: "2px 8px", borderRadius: "12px", fontSize: "0.75rem", fontWeight: "600",
+                  backgroundColor: accommodationStatus === "Booked" ? "#d1fae5" : "#fef3c7",
+                  color: accommodationStatus === "Booked" ? "#065f46" : "#92400e"
+                }}>
+                {accommodationStatus}
+              </span>
+              {accommodation.note && (
+                  <span style={{ fontSize: "0.75rem", color: "#64748b" }}>{accommodation.note}</span>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <ProgressTab S={S} tripProgress={tripProgress} budget={budget} budgetStatus={budgetStatus} progressTitle={progressTitle} travelerType={travelerType} />
+
+      {/* HORIZONTAL DATE TICKER */}
+      {tripDates.start && tripDates.end && (
+        <div style={{
+          display: 'flex', overflowX: 'auto', gap: '12px', paddingBottom: '16px', 
+          marginBottom: '24px', WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none'
+        }}>
+          {Array.from({ length: Math.ceil((new Date(tripDates.end) - new Date(tripDates.start)) / (1000 * 60 * 60 * 24)) + 1 }).map((_, i) => {
+            const date = new Date(tripDates.start);
+            date.setDate(date.getDate() + i);
+            const dateStr = date.toISOString().split('T')[0];
+            const tasksForDay = tasks.filter(t => t.scheduledDate === dateStr);
+            const hasShared = tasksForDay.some(t => t.isSharedActivity);
+            const hasTips = tasksForDay.some(t => t.isTip);
+            
+            const isToday = dateStr === new Date().toISOString().split('T')[0];
+
+            return (
+              <div
+                key={dateStr}
+                onClick={() => handleDateClick(dateStr)}
+                style={{
+                  minWidth: '60px', padding: '10px', borderRadius: '12px', cursor: 'pointer',
+                  backgroundColor: isToday ? '#2563eb' : '#fff',
+                  color: isToday ? '#fff' : '#1e293b',
+                  border: isToday ? 'none' : '1px solid #e2e8f0',
+                  boxShadow: isToday ? '0 4px 6px -1px rgba(37, 99, 235, 0.2)' : 'none',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative'
+                }}
+              >
+                <span style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 600, opacity: isToday ? 0.9 : 0.5 }}>
+                  {date.toLocaleDateString('en-US', { weekday: 'short' })}
+                </span>
+                <span style={{ fontSize: '18px', fontWeight: 700, margin: '4px 0' }}>
+                  {date.getDate()}
+                </span>
+                <div style={{ display: 'flex', gap: '3px', height: '6px' }}>
+                  {tasksForDay.length > 0 && <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isToday ? '#93c5fd' : '#3b82f6' }} />}
+                  {hasShared && <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#f59e0b' }} />}
+                  {hasTips && <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#10b981' }} />}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* BOARD: Planning / To Do / Completed */}
+      <div style={{ display: "flex", gap: 15, overflowX: "auto", paddingBottom: 10, alignItems: 'flex-start' }}>
+        {kanbanColumns.map((col) => (
+          <div key={col} style={{ ...S.card, minWidth: 280, flex: "0 0 auto", backgroundColor: "#f8fafc", padding: "16px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
+            <h3 style={{ ...S.h3, marginBottom: 15, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              {col}
+              <span style={{ fontSize: "0.8rem", backgroundColor: "#e2e8f0", padding: "2px 8px", borderRadius: "12px", color: "#64748b" }}>
+                {tasks.filter((t) => t.column === col).length}
+              </span>
+            </h3>
+            {tasks
+              .filter((t) => t.column === col)
+              .map((t) => (
+                <div key={t.id} style={{
+                    backgroundColor: "#fff",
+                    padding: 12,
+                    borderRadius: 8,
+                    marginBottom: 10,
+                    boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+                    border: t.isSharedActivity ? "1px solid #93c5fd" : (t.isTip ? "1px solid #86efac" : "1px solid #e2e8f0"),
+                    position: "relative"
+                  }}>
+                  {t.isSharedActivity && (
+                    <div style={{ position: "absolute", top: -8, right: 10, background: "#3b82f6", color: "white", fontSize: "10px", padding: "2px 6px", borderRadius: "8px", fontWeight: "bold" }}>
+                      Group
+                    </div>
+                  )}
+                  {t.isTip && (
+                    <div style={{ position: "absolute", top: -8, right: 10, background: "#10b981", color: "white", fontSize: "10px", padding: "2px 6px", borderRadius: "8px", fontWeight: "bold" }}>
+                      Tip
+                    </div>
+                  )}
+                  {t.isChatActivity && (
+                    <div style={{ position: "absolute", top: -8, right: 10, background: "#8b5cf6", color: "white", fontSize: "10px", padding: "2px 6px", borderRadius: "8px", fontWeight: "bold" }}>
+                      Chat
+                    </div>
+                  )}
+                  
+                  <strong style={{ display: "block", marginBottom: 6, fontSize: "0.95rem", color: "#1e293b", paddingRight: "40px" }}>{t.title}</strong>
+                  
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
+                    {t.scheduledDate && (
+                       <span style={{ fontSize: "0.75rem", color: "#64748b", display: 'flex', alignItems: 'center', gap: '3px' }}>
+                         <CalIcon size={12} />
+                         {t.scheduledDate}{t.scheduledTime ? ` @ ${t.scheduledTime}` : ""}
+                       </span>
+                    )}
+                    {t.cost > 0 && (
+                        <span style={{ fontSize: "0.75rem", color: "#10b981", fontWeight: "600" }}>${t.cost.toFixed(2)}</span>
+                    )}
+                  </div>
+
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
+                    <span style={{
+                        fontSize: "0.75rem", padding: "2px 6px", borderRadius: "4px", fontWeight: "600",
+                        backgroundColor: t.isBooking ? "#dbeafe" : "#f1f5f9",
+                        color: t.isBooking ? "#1e40af" : "#475569"
+                      }}>
+                      {t.isBooking ? "Booking" : t.priority || "Task"}
+                    </span>
+                    <select onChange={(e) => moveTask(t.id, e.target.value)} value={t.column} style={S.select}>
+                      {kanbanColumns.map((c) => (
+                        <option key={c} value={c} disabled={c === t.column}>Move to: {c}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              ))}
+          </div>
+        ))}
+      </div>
+
+      <style>{`
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scale-up { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      `}</style>
+    </>
+  );
+}
