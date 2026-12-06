@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISLE AI</title>
+
+    <link rel="icon" type="image/png" href="/isle-ai-logo.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/pwa-icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#102638" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ISLE" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@reactour/tour@3.5.0/dist/reactour.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // Object.hasOwn is missing in older iOS WebKit releases.  The chat route
+    // uses it during initial rendering, so provide the small standard fallback
+    // before the application module is evaluated.
+    if (!Object.hasOwn) Object.hasOwn = function (object, key) {
+      return Object.prototype.hasOwnProperty.call(object, key);
+    };
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name = "isleai-buildathon-preview"
+main = "preview-worker.mjs"
+compatibility_date = "2026-09-22"
+account_id = "cfecffa9ff071ec698a7dec57183ffef"
+
+routes = [
+  { pattern = "isleai.net/*", zone_name = "isleai.net" },
+  { pattern = "www.isleai.net/*", zone_name = "isleai.net" }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxndXJ0dWNjaXF2d2dqYXBoZHFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjk2MzgzNTAsImV4cCI6MjA0NTIxNDM1MH0.I1ajlHp5b4pGL-NQzzvcVdznoiyIvps49Ws5GZHSXzk"

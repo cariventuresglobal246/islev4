@@ -1,0 +1,25 @@
+**/node_modules
+**/.env
+**/.env.*
+**/*.log
+**/*.txt
+**/*.test.*
+**/*.spec.*
+.git
+.artifacts
+.tools
+.docx-review
+dist
+output
+tmp
+tests
+test-results
+playwright-report
+figma-prototype
+src/component-tests
+backend/scripts
+backend/migrations
+backend/*.md
+backend/security problems to secure
+
+preserved

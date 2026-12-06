@@ -1,0 +1,22 @@
+name = "isleai-meta-spark"
+workers_dev = true
+main = "meta-worker.mjs"
+compatibility_date = "2026-09-22"
+account_id = "cfecffa9ff071ec698a7dec57183ffef"
+
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+BACKEND_URL = "https://isleai-meta-backend-xaujyaepna-ew.a.run.app"
+META_VOICE_MODEL = "muse-voice-transcribe-1.0"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxndXJ0dWNjaXF2d2dqYXBoZHFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjk2MzgzNTAsImV4cCI6MjA0NTIxNDM1MH0.I1ajlHp5b4pGL-NQzzvcVdznoiyIvps49Ws5GZHSXzk"
+
+[[unsafe.bindings]]
+name = "VOICE_RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1145524001"
+simple = { limit = 12, period = 60 }

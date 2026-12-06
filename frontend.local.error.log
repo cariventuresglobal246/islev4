@@ -1,0 +1,576 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+12:50:46 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Identifier 'ActivityImageSlider' has already been declared. (7:7)
+
+   5 | import { getLiveAccessToken, refreshAccessToken } from './authToken';
+   6 | import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+>  7 | import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+     |        ^
+   8 | import VoiceWorkflowPanel from './VoiceWorkflowPanel';
+   9 | import { detectPropertyPriceFilter, filterPropertyMarketListings, getStayListingLabel } from './Baje.jsx';
+  10 | import { getLeisureVoiceIntent, getLeisureVoiceResponse } from './leisureVoiceIntent';
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:7:7
+  5  |  import { getLiveAccessToken, refreshAccessToken } from './authToken';
+  6  |  import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+  7  |  import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+     |               ^
+  8  |  import VoiceWorkflowPanel from './VoiceWorkflowPanel';
+  9  |  import { detectPropertyPriceFilter, filterPropertyMarketListings, getStayListingLabel } from './Baje.jsx';
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at ScopeHandler.checkRedeclarationInScope (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:1620:19)
+      at ScopeHandler.declareName (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:1586:12)
+      at JSXParserMixin.declareNameFromIdentifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7542:16)
+      at JSXParserMixin.checkIdentifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7538:12)
+      at JSXParserMixin.checkLVal (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7479:12)
+      at JSXParserMixin.finishImportSpecifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14138:10)
+      at JSXParserMixin.parseImportSpecifierLocal (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14135:31)
+      at JSXParserMixin.maybeParseDefaultImportSpecifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14242:12)
+      at JSXParserMixin.parseImportSpecifiersAndAfter (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14111:29)
+      at JSXParserMixin.parseImport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14107:17)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12752:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+12:51:03 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Identifier 'ActivityImageSlider' has already been declared. (7:7)
+
+   5 | import { getLiveAccessToken, refreshAccessToken } from './authToken';
+   6 | import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+>  7 | import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+     |        ^
+   8 | import VoiceWorkflowPanel from './VoiceWorkflowPanel';
+   9 | import { detectPropertyPriceFilter, filterPropertyMarketListings, getStayListingLabel } from './Baje.jsx';
+  10 | import { getLeisureVoiceIntent, getLeisureVoiceResponse } from './leisureVoiceIntent';
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:7:7
+  5  |  import { getLiveAccessToken, refreshAccessToken } from './authToken';
+  6  |  import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+  7  |  import ActivityImageSlider, { getActivityImageSlides } from './ActivityImageSlider';
+     |               ^
+  8  |  import VoiceWorkflowPanel from './VoiceWorkflowPanel';
+  9  |  import { detectPropertyPriceFilter, filterPropertyMarketListings, getStayListingLabel } from './Baje.jsx';
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at ScopeHandler.checkRedeclarationInScope (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:1620:19)
+      at ScopeHandler.declareName (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:1586:12)
+      at JSXParserMixin.declareNameFromIdentifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7542:16)
+      at JSXParserMixin.checkIdentifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7538:12)
+      at JSXParserMixin.checkLVal (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:7479:12)
+      at JSXParserMixin.finishImportSpecifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14138:10)
+      at JSXParserMixin.parseImportSpecifierLocal (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14135:31)
+      at JSXParserMixin.maybeParseDefaultImportSpecifier (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14242:12)
+      at JSXParserMixin.parseImportSpecifiersAndAfter (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14111:29)
+      at JSXParserMixin.parseImport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14107:17)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12752:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+1:22:58 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+2:05:30 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+2:05:30 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+9:05:08 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+9:05:10 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+9:05:11 pm [vite] http proxy error: /api/notifications
+AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+9:15:29 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Missing semicolon. (665:53)
+
+  663 |   const processCommandRef = useRef(null);
+  664 |   const restartListeningTimerRef = useRef(null);
+> 665 |   const speechListeningFallbackRef = useRef(null);`r`n  const speechStartTimerRef = useRef(null);`r`n  const speechRequestRef = useRef(0);
+      |                                                      ^
+  666 |   const conversationRef = useRef([]);
+  667 |   const autoStartedRef = useRef(false);
+  668 |   const voiceLanguageRef = useRef(getInitialVoiceLanguage());
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:665:53
+  674|      refreshVoices();
+  675|      window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+  676|      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+     |                                             ^
+  677|    }, []);
+  678|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.semicolon (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6910:10)
+      at JSXParserMixin.parseExpressionStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13161:10)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12775:19)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+9:15:34 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Missing semicolon. (665:53)
+
+  663 |   const processCommandRef = useRef(null);
+  664 |   const restartListeningTimerRef = useRef(null);
+> 665 |   const speechListeningFallbackRef = useRef(null);`r`n  const speechStartTimerRef = useRef(null);`r`n  const speechRequestRef = useRef(0);
+      |                                                      ^
+  666 |   const conversationRef = useRef([]);
+  667 |   const autoStartedRef = useRef(false);
+  668 |   const voiceLanguageRef = useRef(getInitialVoiceLanguage());
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:665:53
+  674|      refreshVoices();
+  675|      window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+  676|      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+     |                                             ^
+  677|    }, []);
+  678|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.semicolon (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6910:10)
+      at JSXParserMixin.parseExpressionStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13161:10)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12775:19)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+9:15:37 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Missing semicolon. (665:53)
+
+  663 |   const processCommandRef = useRef(null);
+  664 |   const restartListeningTimerRef = useRef(null);
+> 665 |   const speechListeningFallbackRef = useRef(null);`r`n  const speechStartTimerRef = useRef(null);`r`n  const speechRequestRef = useRef(0);
+      |                                                      ^
+  666 |   const conversationRef = useRef([]);
+  667 |   const autoStartedRef = useRef(false);
+  668 |   const voiceLanguageRef = useRef(getInitialVoiceLanguage());
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:665:53
+  674|      refreshVoices();
+  675|      window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+  676|      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+     |                                             ^
+  677|    }, []);
+  678|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.semicolon (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6910:10)
+      at JSXParserMixin.parseExpressionStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13161:10)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12775:19)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+9:15:43 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\OrbAvatar.jsx: Missing semicolon. (665:53)
+
+  663 |   const processCommandRef = useRef(null);
+  664 |   const restartListeningTimerRef = useRef(null);
+> 665 |   const speechListeningFallbackRef = useRef(null);`r`n  const speechStartTimerRef = useRef(null);`r`n  const speechRequestRef = useRef(0);
+      |                                                      ^
+  666 |   const conversationRef = useRef([]);
+  667 |   const autoStartedRef = useRef(false);
+  668 |   const voiceLanguageRef = useRef(getInitialVoiceLanguage());
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/OrbAvatar.jsx:665:53
+  674|      refreshVoices();
+  675|      window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+  676|      return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+     |                                             ^
+  677|    }, []);
+  678|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.semicolon (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6910:10)
+      at JSXParserMixin.parseExpressionStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13161:10)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12775:19)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+      at JSXParserMixin.parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14364:10)
+      at parse (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:14398:38)
+      at parser (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\parser\index.js:41:34)
+      at parser.next (<anonymous>)
+      at normalizeFile (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\normalize-file.js:64:37)
+      at normalizeFile.next (<anonymous>)
+      at run (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transformation\index.js:22:50)
+      at run.next (<anonymous>)
+      at transform (C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\transform.js:22:33)
+      at transform.next (<anonymous>)
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:261:32)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:189:28
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\core\lib\gensync-utils\async.js:67:7
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:113:33
+      at step (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:287:14)
+      at C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:273:13
+      at async.call.result.err.err (C:\Users\their\Documents\IsleV4\node_modules\gensync\index.js:223:11)
+11:08:09 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\touristtabs\ChallengesTab.jsx: Expected corresponding JSX closing tag for <section>. (1851:4)
+
+  1849 |         </div>
+  1850 |       )}
+> 1851 |     </>
+       |     ^
+  1852 |   );
+  1853 | }
+  1854 |
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/touristtabs/ChallengesTab.jsx:1851:4
+  1850|        )}
+  1851|      </>
+  1852|    );
+     |   ^
+  1853|  }
+  1854|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4728:14)
+      at JSXParserMixin.jsxParseElement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4755:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4765:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12334:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11591:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11242:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4770:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10698:23)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12329:16)
+      at JSXParserMixin.parseExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13018:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12675:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+11:08:09 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\touristtabs\ChallengesTab.jsx: Expected corresponding JSX closing tag for <section>. (1851:4)
+
+  1849 |         </div>
+  1850 |       )}
+> 1851 |     </>
+       |     ^
+  1852 |   );
+  1853 | }
+  1854 |
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/touristtabs/ChallengesTab.jsx:1851:4
+  1850|        )}
+  1851|      </>
+  1852|    );
+     |   ^
+  1853|  }
+  1854|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4728:14)
+      at JSXParserMixin.jsxParseElement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4755:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4765:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12334:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11591:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11242:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4770:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10698:23)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12329:16)
+      at JSXParserMixin.parseExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13018:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12675:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
+11:08:20 pm [vite] Internal server error: C:\Users\their\Documents\IsleV4\src\touristtabs\ChallengesTab.jsx: Expected corresponding JSX closing tag for <section>. (1851:4)
+
+  1849 |         </div>
+  1850 |       )}
+> 1851 |     </>
+       |     ^
+  1852 |   );
+  1853 | }
+  1854 |
+  Plugin: vite:react-babel
+  File: C:/Users/their/Documents/IsleV4/src/touristtabs/ChallengesTab.jsx:1851:4
+  1850|        )}
+  1851|      </>
+  1852|    );
+     |   ^
+  1853|  }
+  1854|  
+      at constructor (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:360:19)
+      at JSXParserMixin.raise (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:6613:19)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4728:14)
+      at JSXParserMixin.jsxParseElement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4755:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4765:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12334:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10714:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11591:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:11242:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:4770:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10992:23)
+      at JSXParserMixin.parseUpdate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10977:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10957:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10810:61)
+      at JSXParserMixin.parseExprOps (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10815:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10792:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10745:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10698:23)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:39
+      at JSXParserMixin.allowInAnd (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12329:16)
+      at JSXParserMixin.parseExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:10694:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13018:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12675:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12624:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseBlock (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13173:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12018:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12004:10)
+      at C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13317:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12311:14)
+      at JSXParserMixin.parseFunction (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13316:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13778:19)
+      at JSXParserMixin.parseExport (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13699:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12754:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12644:17)
+      at JSXParserMixin.parseModuleItem (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12621:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13192:36)
+      at JSXParserMixin.parseBlockBody (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:13185:10)
+      at JSXParserMixin.parseProgram (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12514:10)
+      at JSXParserMixin.parseTopLevel (C:\Users\their\Documents\IsleV4\node_modules\@babel\parser\lib\index.js:12504:25)
