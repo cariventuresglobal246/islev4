@@ -1,0 +1,30 @@
+.income-planner-card .income-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sprig-guide{display:grid;gap:18px;color:var(--theme-text,#102638);min-width:0}
+.sprig-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sprig-heading span,.sprig-presentation>span{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--theme-text-muted,#506b76)}
+.sprig-heading h3{font-size:22px;margin:6px 0;line-height:1.3}
+.sprig-guide button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--theme-border,#c9dedc);border-radius:14px;padding:10px 14px;color:var(--theme-text,#143748);background:var(--theme-surface,#fff);cursor:pointer}
+.sprig-guide button:disabled{opacity:.5;cursor:default}
+.sprig-guide :is(button,input,select):focus-visible{outline:3px solid #dca829;outline-offset:3px}
+.sprig-guide-picker{display:grid;gap:6px;font-size:13px;font-weight:700}
+.sprig-guide-picker select,.sprig-composer input{width:100%;min-width:0;border:1px solid var(--theme-border,#c9dedc);border-radius:12px;padding:12px;background:var(--theme-surface,#fff);color:inherit;font:inherit;box-sizing:border-box}
+.sprig-stage{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:24px;align-items:center;padding:24px;border:1px solid var(--theme-border,#cde5df);border-radius:24px;background:linear-gradient(135deg,#0c827b14,#efb83c15)}
+.sprig-character{text-align:center;align-self:end}
+.sprig-character img{width:100%;max-height:280px;object-fit:contain;filter:drop-shadow(0 12px 16px #07595118)}
+.sprig-character>span{display:block;margin-top:8px;font-weight:800;color:var(--theme-text,#143748)}
+.sprig-bubble{position:relative;padding:22px;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#cde5df);border-radius:22px 22px 22px 4px;box-shadow:0 8px 24px #123b4810;overflow-wrap:anywhere}
+.sprig-bubble-label{font-size:12px;font-weight:800;color:var(--theme-text-muted,#506b76)}
+.sprig-bubble p{font-size:16px;line-height:1.65;margin:10px 0;white-space:pre-wrap;max-height:300px;overflow:auto}
+.sprig-bubble button{display:flex;align-items:center;gap:6px}
+.sprig-user-bubble{justify-self:end;max-width:85%;padding:12px 18px;border-radius:16px 16px 4px 16px;background:#088a7d15;overflow-wrap:anywhere;margin:0}
+.sprig-user-bubble strong{margin-right:8px;font-size:12px}
+.sprig-shortcuts{display:flex;gap:8px;flex-wrap:wrap;max-height:160px;overflow:auto;padding:4px}
+.sprig-shortcuts button[aria-pressed=true]{background:#08796d;color:white;border-color:#08796d}
+.sprig-composer{display:grid;gap:8px}.sprig-composer label{font-size:13px;font-weight:700}.sprig-composer>div{display:flex;gap:8px}.sprig-composer button{display:grid;place-items:center;flex-shrink:0}.sprig-composer small{font-size:12px;color:var(--theme-text-muted,#506b76)}
+.sprig-presentation{border:1px solid var(--theme-border,#cde5df);border-radius:20px;padding:22px;background:var(--theme-surface,#fff);min-width:0;overflow-wrap:anywhere}
+.sprig-presentation h3{font-size:20px;margin:8px 0 14px}.sprig-presentation p{line-height:1.65;white-space:pre-wrap}.sprig-presentation nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.sprig-mission{padding:14px 0;border-top:1px solid var(--theme-border,#cde5df);display:flex;gap:12px;align-items:start;justify-content:space-between}.sprig-mission label{display:flex;gap:10px}.sprig-mission input{margin-top:4px}.sprig-mission p{font-size:13px;margin:6px 0}.sprig-mission button{flex-shrink:0}
+.sprig-stage.is-speaking .sprig-character img{animation:sprig-bob 1s ease-in-out infinite}
+@keyframes sprig-bob{50%{transform:translateY(-6px) rotate(1deg)}}
+@media(max-width:600px){.sprig-stage{grid-template-columns:1fr;padding:16px;gap:14px}.sprig-character img{width:150px;height:175px}.sprig-character{justify-self:center}.sprig-bubble{padding:16px;width:100%;box-sizing:border-box}.sprig-bubble p{font-size:15px}.sprig-heading h3{font-size:19px}.sprig-presentation{padding:16px}.sprig-composer>div{gap:5px}.sprig-composer button{padding:10px}.sprig-mission{flex-direction:column}.income-planner-card .income-tabs button{padding:10px 4px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sprig-stage.is-speaking .sprig-character img{animation:none}}

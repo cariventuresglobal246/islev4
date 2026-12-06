@@ -1,0 +1,525 @@
+:root {
+  color-scheme: light;
+  --theme-font-body: 'Jost', 'Segoe UI', sans-serif;
+  --theme-font-display: 'Jost', 'Segoe UI', sans-serif;
+  --theme-bg: linear-gradient(135deg, #050816 0%, #0f3d91 52%, #4da8ff 100%);
+  --theme-surface: rgba(10, 16, 34, 0.78);
+  --theme-surface-strong: rgba(255, 255, 255, 0.16);
+  --theme-surface-muted: rgba(255, 255, 255, 0.1);
+  --theme-text: #f8fbff;
+  --theme-text-soft: rgba(248, 251, 255, 0.78);
+  --theme-text-muted: rgba(248, 251, 255, 0.64);
+  --theme-border: rgba(255, 255, 255, 0.18);
+  --theme-shadow: 0 24px 60px rgba(4, 12, 28, 0.28);
+  --theme-accent: #1e90ff;
+  --theme-accent-strong: #0c71d8;
+  --theme-accent-soft: rgba(30, 144, 255, 0.18);
+  --theme-nav-bg: rgba(255, 255, 255, 0.92);
+  --theme-nav-text: #0f172a;
+  --theme-page-overlay-opacity: 0;
+  --theme-page-pattern-opacity: 0;
+  --theme-card-radius: 24px;
+}
+
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-font-body);
+  overflow-x: hidden;
+  transition: background 240ms ease, color 240ms ease;
+}
+
+#root {
+  width: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.08), transparent 28%);
+  opacity: var(--theme-page-overlay-opacity);
+}
+
+body::after {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%) -24px 0 / 48px 48px,
+    linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%) -24px 0 / 48px 48px;
+  opacity: var(--theme-page-pattern-opacity);
+}
+
+.app-theme-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.app-theme-shell,
+.app-theme-shell * {
+  box-sizing: border-box;
+}
+
+.theme-panel {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-shadow);
+  border-radius: var(--theme-card-radius);
+  backdrop-filter: blur(18px);
+}
+
+.theme-chip {
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface-strong);
+  color: var(--theme-text);
+}
+
+.theme-accent-button {
+  background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-strong));
+  color: #fff;
+}
+
+html[data-theme='default'][data-mode='light'] {
+  --theme-font-body: 'Jost', 'Segoe UI', sans-serif;
+  --theme-font-display: 'Jost', 'Segoe UI', sans-serif;
+  --theme-bg: linear-gradient(135deg, #050816 0%, #0f3d91 52%, #4da8ff 100%);
+  --theme-surface: rgba(10, 16, 34, 0.78);
+  --theme-surface-strong: rgba(255, 255, 255, 0.16);
+  --theme-surface-muted: rgba(255, 255, 255, 0.1);
+  --theme-text: #f8fbff;
+  --theme-text-soft: rgba(248, 251, 255, 0.8);
+  --theme-text-muted: rgba(248, 251, 255, 0.64);
+  --theme-border: rgba(255, 255, 255, 0.18);
+  --theme-shadow: 0 24px 60px rgba(4, 12, 28, 0.28);
+  --theme-accent: #33a1ff;
+  --theme-accent-strong: #0069d9;
+  --theme-accent-soft: rgba(51, 161, 255, 0.18);
+  --theme-nav-bg: rgba(255, 255, 255, 0.92);
+  --theme-nav-text: #0f172a;
+  --theme-page-overlay-opacity: 1;
+}
+
+html[data-theme='default'][data-mode='dark'] {
+  --theme-font-body: 'Jost', 'Segoe UI', sans-serif;
+  --theme-font-display: 'Jost', 'Segoe UI', sans-serif;
+  --theme-bg: radial-gradient(circle at top, #10367c 0%, #07101f 44%, #02050b 100%);
+  --theme-surface: rgba(6, 10, 20, 0.88);
+  --theme-surface-strong: rgba(255, 255, 255, 0.08);
+  --theme-surface-muted: rgba(255, 255, 255, 0.06);
+  --theme-text: #eef6ff;
+  --theme-text-soft: rgba(238, 246, 255, 0.8);
+  --theme-text-muted: rgba(238, 246, 255, 0.6);
+  --theme-border: rgba(136, 186, 255, 0.2);
+  --theme-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+  --theme-accent: #5ab1ff;
+  --theme-accent-strong: #1d74ff;
+  --theme-accent-soft: rgba(90, 177, 255, 0.18);
+  --theme-nav-bg: rgba(6, 10, 20, 0.9);
+  --theme-nav-text: #eef6ff;
+  --theme-page-overlay-opacity: 1;
+}
+
+html[data-theme='national'][data-mode='light'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg:
+    linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --theme-surface: rgba(255, 255, 255, 0.92);
+  --theme-surface-strong: rgba(0, 37, 84, 0.06);
+  --theme-surface-muted: rgba(0, 37, 84, 0.04);
+  --theme-text: #0f172a;
+  --theme-text-soft: rgba(15, 23, 42, 0.78);
+  --theme-text-muted: rgba(15, 23, 42, 0.58);
+  --theme-border: rgba(0, 37, 84, 0.14);
+  --theme-shadow: 0 24px 50px rgba(0, 37, 84, 0.1);
+  --theme-accent: #0057b8;
+  --theme-accent-strong: #f4c300;
+  --theme-accent-soft: rgba(244, 195, 0, 0.22);
+  --theme-nav-bg: rgba(255, 255, 255, 0.96);
+  --theme-nav-text: #0f172a;
+  --theme-page-overlay-opacity: 1;
+  --theme-page-pattern-opacity: 1;
+}
+
+html[data-theme='national'][data-mode='dark'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg: linear-gradient(180deg, #07111f 0%, #081a30 100%);
+  --theme-surface: rgba(8, 18, 38, 0.9);
+  --theme-surface-strong: rgba(255, 255, 255, 0.06);
+  --theme-surface-muted: rgba(255, 255, 255, 0.04);
+  --theme-text: #f8fbff;
+  --theme-text-soft: rgba(248, 251, 255, 0.8);
+  --theme-text-muted: rgba(248, 251, 255, 0.62);
+  --theme-border: rgba(244, 195, 0, 0.18);
+  --theme-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  --theme-accent: #f4c300;
+  --theme-accent-strong: #0057b8;
+  --theme-accent-soft: rgba(244, 195, 0, 0.2);
+  --theme-nav-bg: rgba(8, 18, 38, 0.94);
+  --theme-nav-text: #f8fbff;
+  --theme-page-overlay-opacity: 1;
+  --theme-page-pattern-opacity: 0.7;
+}
+
+html[data-theme='gamified'][data-mode='light'] {
+  --theme-font-body: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --theme-font-display: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --theme-bg: linear-gradient(135deg, #fff8d9 0%, #c8f7ff 45%, #ffe1f1 100%);
+  --theme-surface: rgba(255, 255, 255, 0.8);
+  --theme-surface-strong: rgba(255, 255, 255, 0.72);
+  --theme-surface-muted: rgba(255, 255, 255, 0.5);
+  --theme-text: #272343;
+  --theme-text-soft: rgba(39, 35, 67, 0.8);
+  --theme-text-muted: rgba(39, 35, 67, 0.58);
+  --theme-border: rgba(255, 255, 255, 0.8);
+  --theme-shadow: 0 24px 65px rgba(118, 74, 188, 0.16);
+  --theme-accent: #ff6b6b;
+  --theme-accent-strong: #6c5ce7;
+  --theme-accent-soft: rgba(255, 107, 107, 0.18);
+  --theme-nav-bg: rgba(255, 255, 255, 0.86);
+  --theme-nav-text: #272343;
+  --theme-page-overlay-opacity: 1;
+}
+
+html[data-theme='gamified'][data-mode='dark'] {
+  --theme-font-body: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --theme-font-display: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --theme-bg: linear-gradient(135deg, #1f1b4d 0%, #0e7490 45%, #111827 100%);
+  --theme-surface: rgba(15, 23, 42, 0.84);
+  --theme-surface-strong: rgba(255, 255, 255, 0.08);
+  --theme-surface-muted: rgba(255, 255, 255, 0.05);
+  --theme-text: #fdfaff;
+  --theme-text-soft: rgba(253, 250, 255, 0.82);
+  --theme-text-muted: rgba(253, 250, 255, 0.64);
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-shadow: 0 30px 80px rgba(3, 7, 18, 0.5);
+  --theme-accent: #fb7185;
+  --theme-accent-strong: #22d3ee;
+  --theme-accent-soft: rgba(251, 113, 133, 0.18);
+  --theme-nav-bg: rgba(15, 23, 42, 0.92);
+  --theme-nav-text: #fdfaff;
+  --theme-page-overlay-opacity: 1;
+}
+
+html[data-theme='classy'][data-mode='light'] {
+  --theme-font-body: Georgia, 'Times New Roman', serif;
+  --theme-font-display: Georgia, 'Times New Roman', serif;
+  --theme-bg: linear-gradient(135deg, #f8f1e7 0%, #fdfaf6 45%, #efe3d2 100%);
+  --theme-surface: rgba(255, 250, 244, 0.88);
+  --theme-surface-strong: rgba(120, 53, 15, 0.08);
+  --theme-surface-muted: rgba(120, 53, 15, 0.05);
+  --theme-text: #3f2d1c;
+  --theme-text-soft: rgba(63, 45, 28, 0.8);
+  --theme-text-muted: rgba(63, 45, 28, 0.58);
+  --theme-border: rgba(120, 53, 15, 0.14);
+  --theme-shadow: 0 24px 60px rgba(104, 66, 34, 0.12);
+  --theme-accent: #8b5e34;
+  --theme-accent-strong: #4a2c16;
+  --theme-accent-soft: rgba(139, 94, 52, 0.18);
+  --theme-nav-bg: rgba(255, 250, 244, 0.95);
+  --theme-nav-text: #3f2d1c;
+  --theme-page-overlay-opacity: 1;
+  --theme-page-pattern-opacity: 0.4;
+}
+
+html[data-theme='classy'][data-mode='dark'] {
+  --theme-font-body: Georgia, 'Times New Roman', serif;
+  --theme-font-display: Georgia, 'Times New Roman', serif;
+  --theme-bg: linear-gradient(135deg, #1a120e 0%, #2c1d16 50%, #0f0b09 100%);
+  --theme-surface: rgba(27, 18, 14, 0.9);
+  --theme-surface-strong: rgba(255, 245, 230, 0.07);
+  --theme-surface-muted: rgba(255, 245, 230, 0.05);
+  --theme-text: #f8efe5;
+  --theme-text-soft: rgba(248, 239, 229, 0.8);
+  --theme-text-muted: rgba(248, 239, 229, 0.64);
+  --theme-border: rgba(212, 180, 142, 0.16);
+  --theme-shadow: 0 30px 80px rgba(0, 0, 0, 0.42);
+  --theme-accent: #d4b48e;
+  --theme-accent-strong: #8b5e34;
+  --theme-accent-soft: rgba(212, 180, 142, 0.18);
+  --theme-nav-bg: rgba(27, 18, 14, 0.94);
+  --theme-nav-text: #f8efe5;
+  --theme-page-overlay-opacity: 1;
+  --theme-page-pattern-opacity: 0.3;
+}
+
+html[data-theme='smoky'][data-mode='light'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 55%, #454545 100%);
+  --theme-surface: rgba(22, 22, 22, 0.9);
+  --theme-surface-strong: rgba(255, 255, 255, 0.08);
+  --theme-surface-muted: rgba(255, 255, 255, 0.05);
+  --theme-text: #ffffff;
+  --theme-text-soft: rgba(255, 255, 255, 0.82);
+  --theme-text-muted: rgba(255, 255, 255, 0.6);
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+  --theme-accent: #d4d4d4;
+  --theme-accent-strong: #8a8a8a;
+  --theme-accent-soft: rgba(255, 255, 255, 0.1);
+  --theme-nav-bg: rgba(18, 18, 18, 0.94);
+  --theme-nav-text: #ffffff;
+  --theme-page-overlay-opacity: 0.7;
+  --theme-page-pattern-opacity: 0.15;
+}
+
+html[data-theme='smoky'][data-mode='dark'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg: linear-gradient(135deg, #050505 0%, #111111 45%, #1d1d1d 100%);
+  --theme-surface: rgba(8, 8, 8, 0.94);
+  --theme-surface-strong: rgba(255, 255, 255, 0.06);
+  --theme-surface-muted: rgba(255, 255, 255, 0.04);
+  --theme-text: #ffffff;
+  --theme-text-soft: rgba(255, 255, 255, 0.8);
+  --theme-text-muted: rgba(255, 255, 255, 0.56);
+  --theme-border: rgba(255, 255, 255, 0.1);
+  --theme-shadow: 0 32px 80px rgba(0, 0, 0, 0.54);
+  --theme-accent: #f2f2f2;
+  --theme-accent-strong: #9d9d9d;
+  --theme-accent-soft: rgba(255, 255, 255, 0.08);
+  --theme-nav-bg: rgba(5, 5, 5, 0.96);
+  --theme-nav-text: #ffffff;
+  --theme-page-overlay-opacity: 0.5;
+  --theme-page-pattern-opacity: 0.08;
+}
+
+html[data-theme='mono'][data-mode='light'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --theme-surface: rgba(255, 255, 255, 0.98);
+  --theme-surface-strong: rgba(0, 0, 0, 0.035);
+  --theme-surface-muted: rgba(0, 0, 0, 0.02);
+  --theme-text: #000000;
+  --theme-text-soft: rgba(0, 0, 0, 0.82);
+  --theme-text-muted: rgba(0, 0, 0, 0.58);
+  --theme-border: rgba(0, 0, 0, 0.1);
+  --theme-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+  --theme-accent: #000000;
+  --theme-accent-strong: #222222;
+  --theme-accent-soft: rgba(0, 0, 0, 0.07);
+  --theme-nav-bg: rgba(255, 255, 255, 0.98);
+  --theme-nav-text: #000000;
+  --theme-page-overlay-opacity: 0;
+  --theme-page-pattern-opacity: 0;
+}
+
+html[data-theme='mono'][data-mode='dark'] {
+  --theme-font-body: 'Segoe UI', Tahoma, sans-serif;
+  --theme-font-display: 'Segoe UI', Tahoma, sans-serif;
+  --theme-bg: linear-gradient(180deg, #000000 0%, #000000 100%);
+  --theme-surface: rgba(0, 0, 0, 0.98);
+  --theme-surface-strong: rgba(255, 255, 255, 0.05);
+  --theme-surface-muted: rgba(255, 255, 255, 0.03);
+  --theme-text: #ffffff;
+  --theme-text-soft: rgba(255, 255, 255, 0.84);
+  --theme-text-muted: rgba(255, 255, 255, 0.58);
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-shadow: 0 22px 56px rgba(0, 0, 0, 0.52);
+  --theme-accent: #ffffff;
+  --theme-accent-strong: #d1d1d1;
+  --theme-accent-soft: rgba(255, 255, 255, 0.08);
+  --theme-nav-bg: rgba(0, 0, 0, 0.98);
+  --theme-nav-text: #ffffff;
+  --theme-page-overlay-opacity: 0;
+  --theme-page-pattern-opacity: 0;
+}
+
+html[data-theme='gamified'] body::before {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5), transparent 18%),
+    radial-gradient(circle at 85% 25%, rgba(255, 255, 255, 0.3), transparent 16%),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.2), transparent 18%);
+  animation: themeFloat 18s ease-in-out infinite alternate;
+}
+
+html[data-theme='gamified'] body::after {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.24), transparent 0 10%),
+    radial-gradient(circle at 70% 65%, rgba(255, 255, 255, 0.18), transparent 0 9%);
+  animation: themePulse 10s ease-in-out infinite alternate;
+  opacity: 1;
+}
+
+@keyframes themeFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes themePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* ========================================================================
+   ISLE global claymorphism system
+   Shared visual foundation for every page, component, card, form and control.
+   ======================================================================== */
+:root {
+  --clay-page: #eaf4f8;
+  --clay-surface: #eef8fc;
+  --clay-surface-strong: #dceff7;
+  --clay-highlight: rgba(255, 255, 255, .98);
+  --clay-shadow-dark: rgba(41, 100, 126, .18);
+  --clay-shadow-soft: rgba(41, 100, 126, .10);
+  --clay-ink: #101827;
+  --clay-muted: #3e5566;
+  --clay-accent: #168dcc;
+  --clay-radius: 20px;
+}
+
+body {
+  background: radial-gradient(circle at 8% 6%, #ffffff 0, transparent 30%), linear-gradient(145deg, #f7fcff 0%, var(--clay-page) 48%, #dcecf3 100%) !important;
+  color: var(--clay-ink) !important;
+}
+
+#root .app-theme-shell,
+#root [class*='page'],
+#root [class*='dashboard'],
+#root [class*='portal'] {
+  color: var(--clay-ink);
+}
+
+/* Branded media surfaces opt out so a dedicated card design is not washed out.
+   Only explicitly marked elements and their descendants bypass the clay skin. */
+/* Raised clay surfaces: cards, panels, dialogs, popovers and common containers. */
+#root :is(
+  [class*='card'], [class*='Card'],
+  [class*='panel'], [class*='Panel'],
+  [class*='modal'], [class*='Modal'],
+  [class*='popover'], [class*='Popover'],
+  [class*='dialog'], [class*='Dialog'],
+  [class*='drawer'], [class*='Drawer'],
+  [class*='widget'], [class*='Widget'],
+  .theme-panel, form
+):not([data-brand-surface], [data-brand-surface] *) {
+  border: 1px solid rgba(255, 255, 255, .92) !important;
+  border-radius: var(--clay-radius) !important;
+  background: linear-gradient(145deg, #ffffff, var(--clay-surface)) !important;
+  box-shadow: 12px 12px 26px var(--clay-shadow-dark), -9px -9px 22px var(--clay-highlight), inset 1px 1px 1px rgba(255,255,255,.92) !important;
+  color: var(--clay-ink) !important;
+}
+
+/* Tactile buttons and controls. */
+#root :is(button, [role='button'], input, textarea, select):not([data-brand-surface], [data-brand-surface] *) {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 14px;
+  color: var(--clay-ink);
+  text-shadow: 0 1px 0 rgba(255,255,255,.72);
+}
+
+#root :is(button, [role='button']):not([data-brand-surface], [data-brand-surface] *) {
+  background: linear-gradient(145deg, #ffffff, #dceff7) !important;
+  box-shadow: 6px 6px 13px var(--clay-shadow-dark), -5px -5px 12px var(--clay-highlight), inset 1px 1px 1px rgba(255,255,255,.88) !important;
+  color: var(--clay-ink) !important;
+  font-weight: 800;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+#root :is(button, [role='button']):not([data-brand-surface], [data-brand-surface] *):not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+#root :is(button, [role='button']):not([data-brand-surface], [data-brand-surface] *):not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: inset 5px 5px 10px rgba(41,100,126,.18), inset -4px -4px 9px rgba(255,255,255,.9) !important;
+}
+
+#root :is(input, textarea, select) {
+  background: linear-gradient(145deg, #f8fcfe, #e4f1f7) !important;
+  box-shadow: inset 4px 4px 8px rgba(41,100,126,.13), inset -3px -3px 7px rgba(255,255,255,.9) !important;
+  color: var(--clay-ink) !important;
+  font-weight: 600;
+}
+
+#root :is(input, textarea, select)::placeholder { color: #617786 !important; opacity: 1; }
+#root :is(input, textarea, select):focus { outline: 3px solid rgba(22, 141, 204, .27); outline-offset: 2px; }
+
+/* Unified readable typography. */
+#root :is(h1, h2, h3, h4, h5, h6, p, label, legend, li, td, th, dt, dd, small, strong, span):not([data-brand-surface], [data-brand-surface] *) {
+  color: var(--clay-ink);
+  text-shadow: 0 1px 0 rgba(255,255,255,.68);
+}
+#root :is(h1, h2, h3, h4, h5, h6, strong, th) { font-weight: 800; }
+#root :is(p, label, li, td, dd, small) { font-weight: 600; }
+
+/* Preserve accessible high-contrast text over dedicated visual media. */
+#root .activity-image-slider,
+#root .activity-image-slider :is(p, span, strong, button),
+#root .orb-avatar-stage.is-activity-presentation .orb-voice-status,
+#root .orb-avatar-stage.is-activity-presentation .orb-voice-status :is(p, span, strong) {
+  text-shadow: 0 1px 3px rgba(0,0,0,.68);
+}
+
+@media (max-width: 640px) {
+  :root { --clay-radius: 16px; }
+  #root :is(button, [role='button'], input, textarea, select):not([data-brand-surface], [data-brand-surface] *) { border-radius: 12px; }
+  #root :is([class*='card'], [class*='Card'], [class*='panel'], [class*='Panel'], [class*='modal'], [class*='Modal'], [class*='popover'], [class*='Popover'], [class*='dialog'], [class*='Dialog'], [class*='drawer'], [class*='Drawer'], [class*='widget'], [class*='Widget'], .theme-panel, form):not([data-brand-surface], [data-brand-surface] *) {
+    box-shadow: 8px 8px 18px var(--clay-shadow-dark), -6px -6px 14px var(--clay-highlight), inset 1px 1px 1px rgba(255,255,255,.92) !important;
+  }
+}

@@ -1,0 +1,1715 @@
+.orb-avatar-page {
+  --orb-idle-size: clamp(132px, 22vw, 218px);
+  --orb-display-size: clamp(60px, 7vw, 92px);
+  --orb-control-gap: 6px;
+  --orb-control-top: 0px;
+  --orb-stop-size: 30px;
+  --orb-keyboard-size: 36px;
+  --orb-stop-icon-size: 14px;
+  --orb-keyboard-icon-size: 18px;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: max(74px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.orb-top-actions {
+  position: fixed;
+  z-index: 1200;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.orb-top-popover-wrap { position: relative; }
+
+/* Anchor open panels to the viewport alongside their persistent controls. */
+.orb-top-actions .orb-notification-card,
+.orb-top-actions .orb-menu-card {
+  position: fixed;
+  top: calc(max(14px, env(safe-area-inset-top)) + 52px);
+  right: max(14px, env(safe-area-inset-right));
+}
+
+.orb-top-icon {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #d7e1e8;
+  border-radius: 50%;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .10);
+  cursor: pointer;
+}
+
+.orb-top-icon:hover,
+.orb-top-icon[aria-expanded='true'] { border-color: #2798c8; background: #edf9fd; color: #126b8e; }
+.orb-top-icon:focus-visible { outline: 3px solid rgba(39, 152, 200, .32); outline-offset: 2px; }
+
+.orb-notification-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font: 800 10px/1 system-ui, sans-serif;
+}
+
+.orb-notification-card,
+.orb-menu-card {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(330px, calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: min(480px, calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  overflow: hidden;
+  border: 1px solid #d7e1e8;
+  border-radius: 16px;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, .18);
+}
+
+.orb-notification-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-bottom: 1px solid #e5ebf0;
+  font: 800 14px/1.2 system-ui, sans-serif;
+}
+
+.orb-notification-card header button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #374151;
+  cursor: pointer;
+}
+
+.orb-notification-list { display: grid; max-height: min(235px, calc(100dvh - 230px)); overflow: auto; }
+.orb-notification-list article { display: grid; gap: 4px; padding: 12px 14px; border-bottom: 1px solid #eef2f5; }
+.orb-notification-list article strong { color: #111827; font: 750 12px/1.25 system-ui, sans-serif; }
+.orb-notification-list article span,
+.orb-notification-list p { margin: 0; color: #4b5563; font: 500 12px/1.4 system-ui, sans-serif; }
+.orb-notification-list p { padding: 18px 14px; text-align: center; }
+
+.orb-notification-all {
+  width: 100%;
+  border: 0;
+  background: #f7fbfd;
+  color: #126b8e;
+  padding: 12px 14px;
+  font: 800 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.orb-menu-card { display: grid; max-height: min(390px, calc(100dvh - 84px)); overflow: auto; padding: 7px; }
+.orb-menu-card button { border: 0; border-radius: 9px; background: transparent; color: #111827; padding: 11px 12px; text-align: left; font: 700 13px/1.2 system-ui, sans-serif; cursor: pointer; }
+.orb-menu-card button:hover { background: #edf9fd; color: #126b8e; }
+.orb-menu-card .orb-menu-card__logout { color: #b91c1c; border-top: 1px solid #eef2f5; border-radius: 0; margin-top: 4px; }
+
+@media (max-width: 520px) {
+  .orb-avatar-page { align-content: center; padding-top: max(76px, env(safe-area-inset-top)); }
+  .orb-top-actions { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); }
+  .orb-top-icon { width: 39px; height: 39px; }
+  .orb-notification-card,
+  .orb-menu-card { border-radius: 14px; }
+}
+
+.orb-avatar-stage {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: min(100%, 1100px);
+  min-width: 0;
+}
+
+.orb-avatar {
+  --country-primary: #2798c8;
+  --country-secondary: #76cce8;
+  --country-accent: #c9eff8;
+  --orb-angle: -14deg;
+  position: relative;
+  width: var(--orb-idle-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 65% 25% at 50% 49%, rgba(255,255,255,.86) 0 28%, rgba(255,255,255,.38) 60%, transparent 78%),
+    radial-gradient(circle at 50% 10%, #2798c8 0 13%, #48b1d6 35%, #76cce8 67%, #c9eff8 100%);
+  box-shadow:
+    0 22px 40px rgba(39,152,200,.18),
+    inset 0 -20px 28px rgba(72,177,214,.13),
+    inset 0 5px 12px rgba(255,255,255,.55);
+  animation: orb-avatar-breathe 4.8s ease-in-out infinite;
+  transition: background 480ms ease, box-shadow 480ms ease, filter 480ms ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.orb-avatar.is-speaking {
+  background:
+    radial-gradient(
+      ellipse 66% 25% at 50% 49%,
+      color-mix(in srgb, var(--country-secondary) 48%, white) 0 28%,
+      color-mix(in srgb, var(--country-secondary) 22%, white) 58%,
+      transparent 78%
+    ),
+    radial-gradient(
+      circle at 50% 10%,
+      color-mix(in srgb, var(--country-primary) 38%, white) 0 14%,
+      color-mix(in srgb, var(--country-primary) 52%, white) 42%,
+      color-mix(in srgb, var(--country-primary) 44%, white) 68%,
+      color-mix(in srgb, var(--country-accent) 16%, white) 100%
+    );
+  animation: orb-avatar-talk 1.05s ease-in-out infinite;
+}
+
+.orb-avatar.is-listening {
+  animation: orb-avatar-listen 1.7s ease-in-out infinite;
+  box-shadow:
+    0 0 0 8px rgba(118, 204, 232, .16),
+    0 0 32px 12px rgba(39, 152, 200, .18),
+    inset 0 -20px 28px rgba(72, 177, 214, .13),
+    inset 0 5px 12px rgba(255,255,255,.55);
+}
+
+.orb-avatar.is-processing {
+  animation-duration: .78s;
+  filter: saturate(1.06) brightness(1.03);
+}
+
+.orb-avatar.is-speaking[data-speech-beat='0'] {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--country-secondary) 18%, transparent),
+    0 0 20px 6px color-mix(in srgb, var(--country-primary) 36%, transparent),
+    0 0 42px 11px color-mix(in srgb, var(--country-accent) 15%, transparent),
+    inset 0 -18px 28px color-mix(in srgb, var(--country-primary) 20%, transparent),
+    inset 0 5px 12px rgba(255,255,255,.48);
+  filter: saturate(.88) brightness(1.03);
+}
+
+.orb-avatar.is-speaking[data-speech-beat='1'] {
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--country-accent) 14%, transparent),
+    0 0 27px 9px color-mix(in srgb, var(--country-secondary) 28%, transparent),
+    0 0 50px 14px color-mix(in srgb, var(--country-primary) 32%, transparent),
+    inset 0 -21px 30px color-mix(in srgb, var(--country-accent) 10%, transparent),
+    inset 0 5px 12px rgba(255,255,255,.54);
+  filter: saturate(.94) brightness(1.06);
+}
+
+.orb-avatar.is-speaking[data-speech-beat='2'] {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--country-primary) 32%, transparent),
+    0 0 17px 5px color-mix(in srgb, var(--country-accent) 22%, transparent),
+    0 0 36px 9px color-mix(in srgb, var(--country-secondary) 16%, transparent),
+    inset 0 -17px 25px color-mix(in srgb, var(--country-secondary) 11%, transparent),
+    inset 0 5px 12px rgba(255,255,255,.45);
+  filter: saturate(.84) brightness(1.01);
+}
+
+.orb-avatar:focus-visible {
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--country-primary), 0 18px 38px rgba(52,61,120,.2);
+}
+
+.orb-voice-status {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #2f4858;
+  font: 500 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.orb-voice-status__state {
+  color: #227ba1;
+  font-weight: 700;
+}
+
+.orb-voice-status__transcript,
+.orb-voice-status__response {
+  max-width: 48ch;
+}
+
+.orb-voice-status__response {
+  color: #111827;
+}
+
+.orb-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 8% 13%;
+  border-radius: 50%;
+  background: linear-gradient(105deg, rgba(255,255,255,.72), rgba(255,255,255,.2) 38%, transparent 58%);
+  filter: blur(3px);
+}
+
+@keyframes orb-avatar-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes orb-avatar-talk {
+  0%, 100% { transform: scale(1); }
+  24% { transform: scale(1.035, .98); }
+  48% { transform: scale(.985, 1.04); }
+  72% { transform: scale(1.025, .99); }
+}
+
+@keyframes orb-avatar-listen {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.055); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-avatar { animation: none; }
+  .orb-avatar.is-speaking {
+    box-shadow: 0 0 30px 9px color-mix(in srgb, var(--country-accent) 24%, transparent);
+  }
+}
+
+@media (max-width: 360px) {
+  .orb-avatar-page { padding-inline: 10px; }
+  .orb-top-actions { gap: 6px; }
+  .orb-top-icon { width: 36px; height: 36px; }
+  .orb-notification-card,
+  .orb-menu-card { width: calc(100vw - 20px); }
+  .orb-voice-status { font-size: 13px; }
+}
+
+@media (max-height: 640px) {
+  .orb-avatar-page { align-content: center; }
+  .orb-avatar-stage { gap: 16px; }
+  .orb-avatar-page { --orb-idle-size: clamp(116px, 28vw, 172px); }
+  .orb-avatar { width: var(--orb-idle-size); }
+  .orb-notification-list { max-height: 150px; }
+}
+
+/* Activity presentation: background gallery stays behind the existing card UI. */
+.orb-avatar-page.is-activity-presentation {
+  align-content: start;
+  justify-items: stretch;
+  background: #0f172a;
+}
+
+.activity-image-slider {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.activity-image-slider__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 700ms ease, transform 6s ease;
+}
+
+.activity-image-slider__image.is-active {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.activity-image-slider__wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 18, 34, .48) 0%, rgba(8, 18, 34, .18) 34%, rgba(8, 18, 34, .72) 100%);
+  pointer-events: none;
+}
+
+.activity-image-slider__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 50%;
+  background: rgba(15, 23, 42, .54);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  backdrop-filter: blur(10px);
+}
+
+.activity-image-slider__arrow--previous { left: max(14px, env(safe-area-inset-left)); }
+.activity-image-slider__arrow--next { right: max(14px, env(safe-area-inset-right)); }
+.activity-image-slider__arrow:hover { background: rgba(15, 23, 42, .8); }
+
+.activity-image-slider__dots {
+  position: absolute;
+  z-index: 2;
+  right: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 7px;
+  transform: translateX(50%);
+}
+
+.activity-image-slider__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.activity-image-slider__dots button[aria-current='true'] { background: #fff; }
+.activity-image-slider__credit { position: absolute; z-index: 2; right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); margin: 0; color: rgba(255, 255, 255, .82); font: 600 10px/1 system-ui, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+
+.orb-avatar-stage.is-activity-presentation {
+  position: relative;
+  z-index: 10;
+  justify-items: start;
+  align-content: start;
+  gap: 12px;
+  width: min(100%, 620px);
+  padding: max(66px, env(safe-area-inset-top)) 0 max(44px, env(safe-area-inset-bottom));
+}
+
+.orb-avatar-stage.is-activity-presentation .orb-avatar {
+  width: clamp(76px, 12vw, 108px);
+  margin-left: 6px;
+}
+
+.orb-avatar-stage.is-activity-presentation .voice-workflow {
+  order: 2;
+  width: min(100%, 540px);
+}
+
+.orb-avatar-stage.is-activity-presentation .orb-voice-status {
+  order: 3;
+  justify-items: start;
+  max-width: min(100%, 540px);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, .64);
+  color: #fff;
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__state,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__response { color: #fff; }
+
+@media (max-width: 520px) {
+  .orb-avatar-stage.is-activity-presentation { width: 100%; padding-top: max(60px, env(safe-area-inset-top)); }
+  .activity-image-slider__arrow { top: 55%; width: 38px; height: 38px; }
+}
+/* Voice prompt suggestions */
+.orb-trigger-suggestions {
+  width: min(100%, 680px);
+  margin: 0.45rem auto 0;
+  text-align: left;
+}
+.orb-quick-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 auto;
+}
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff, #e8f5fb);
+  color: #102c42;
+  cursor: pointer;
+}
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action svg { display: block; }
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action:hover,
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action:focus-visible,
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action[aria-expanded='true'] {
+  background: #fff;
+  color: #087aaf;
+  outline: 3px solid rgba(39, 152, 200, .2);
+  outline-offset: 2px;
+}
+.orb-avatar-page .orb-trigger-suggestions .orb-quick-action:focus-visible { outline-color: #148ed0; }
+.orb-trigger-suggestions__label {
+  margin: 0 0 0.35rem;
+  color: #111827;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.orb-trigger-suggestions__row {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem;
+  align-items: center;
+}
+.orb-trigger-suggestions__scroller {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0.1rem 0.05rem 0.4rem;
+}
+.orb-trigger-suggestions__scroller::-webkit-scrollbar { display: none; }
+.orb-trigger-suggestions__chip {
+  flex: 0 0 min(240px, 72vw);
+  scroll-snap-align: start;
+  min-height: 3.55rem;
+  padding: 0.5rem 0.72rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.orb-trigger-suggestions__chip:hover,
+.orb-trigger-suggestions__chip:focus-visible {
+  border-color: #1685c4;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 133, 196, 0.18);
+}
+.orb-trigger-suggestions__chip span {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: #0879b5;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.orb-trigger-suggestions__arrow {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #fff;
+  color: #075985;
+  cursor: pointer;
+}
+.orb-avatar-stage.is-activity-presentation .orb-trigger-suggestions { display: none; }
+@media (max-width: 560px) {
+  .orb-trigger-suggestions { width: calc(100% - 1.25rem); }
+  .orb-trigger-suggestions__arrow { width: 1.8rem; height: 1.8rem; }
+  .orb-trigger-suggestions__chip { flex-basis: min(220px, 68vw); }
+}
+
+.activity-image-slider__booking-prompt {
+  position: absolute;
+  z-index: 3;
+  right: clamp(1rem, 5vw, 4rem);
+  bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111827;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
+}
+.activity-image-slider__booking-prompt strong { font-size: 0.92rem; }
+.activity-image-slider__booking-prompt div { display: flex; gap: 0.45rem; }
+.activity-image-slider__booking-prompt button {
+  min-width: 3.75rem;
+  border: 1px solid #1e90ff;
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.activity-image-slider__booking-prompt button + button {
+  border-color: #d1d5db;
+  background: #fff;
+  color: #111827;
+}
+.activity-image-slider__booking-prompt button:hover,
+.activity-image-slider__booking-prompt button:focus-visible { outline: 3px solid rgba(30, 144, 255, 0.26); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .activity-image-slider__booking-prompt { right: 0.8rem; left: 0.8rem; bottom: 2.25rem; justify-content: space-between; }
+}
+
+/* Activity presentation header: keep Orb level with notification and menu controls. */
+.orb-avatar-stage.is-activity-presentation .orb-avatar {
+  position: fixed;
+  z-index: 151;
+  top: max(14px, env(safe-area-inset-top));
+  right: calc(max(16px, env(safe-area-inset-right)) + 93px);
+  width: 42px;
+  margin: 0;
+}
+
+/* Put the activity decision at the focal point of the image. */
+.activity-image-slider__booking-prompt {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Image presentations need high-contrast spoken response copy. */
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__response,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__response *,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__transcript {
+  color: #fff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+
+@media (max-width: 520px) {
+  .orb-avatar-stage.is-activity-presentation .orb-avatar {
+    top: max(10px, env(safe-area-inset-top));
+    right: calc(max(10px, env(safe-area-inset-right)) + 87px);
+    width: 39px;
+  }
+  .activity-image-slider__booking-prompt {
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+/* In activity mode, the Orb anchors the left side of the shared top header. */
+.orb-avatar-stage.is-activity-presentation .orb-avatar {
+  left: max(16px, env(safe-area-inset-left));
+  right: auto;
+}
+@media (max-width: 520px) {
+  .orb-avatar-stage.is-activity-presentation .orb-avatar {
+    left: max(10px, env(safe-area-inset-left));
+    right: auto;
+  }
+}
+
+.orb-trigger-suggestions__row { display: block; }
+
+
+/* Keep the arrow-free trigger strip constrained to its normal-page container. */
+.orb-trigger-suggestions__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+}
+.orb-trigger-suggestions__scroller {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Claymorphism: tactile controls and readable response surfaces for the Orb. */
+.orb-avatar-page {
+  --clay-base: #eef8fc;
+  --clay-highlight: rgba(255, 255, 255, .96);
+  --clay-shadow: rgba(39, 117, 153, .18);
+  --clay-ink: #102234;
+}
+
+.orb-avatar-page:not(.is-activity-presentation) .voice-workflow__answer {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, var(--clay-base));
+  box-shadow: 10px 10px 22px var(--clay-shadow), -8px -8px 18px var(--clay-highlight), inset 1px 1px 1px rgba(255, 255, 255, .9);
+  color: var(--clay-ink);
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .72);
+}
+
+.orb-avatar-page:not(.is-activity-presentation) .orb-voice-status {
+  min-width: min(100%, 360px);
+  padding: 0;
+  color: var(--clay-ink);
+}
+
+.orb-avatar-page:not(.is-activity-presentation) .voice-workflow__answer {
+  padding: 11px 14px;
+}
+
+.orb-avatar-page .orb-top-icon,
+.orb-top-actions .orb-top-icon,
+.orb-avatar-page .orb-trigger-suggestions__chip,
+.orb-avatar-page .activity-image-slider__booking-prompt,
+.orb-avatar-page .orb-notification-card,
+.orb-avatar-page .orb-menu-card {
+  border-color: rgba(255, 255, 255, .88);
+  background: linear-gradient(145deg, #ffffff, #eaf5fa);
+  box-shadow: 8px 8px 18px rgba(39, 117, 153, .18), -6px -6px 14px rgba(255, 255, 255, .92), inset 1px 1px 1px rgba(255, 255, 255, .9);
+}
+
+.orb-avatar-page button:not(.activity-image-slider__dots button) {
+  border-color: rgba(255, 255, 255, .86);
+  box-shadow: 5px 5px 11px rgba(39, 117, 153, .16), -4px -4px 10px rgba(255, 255, 255, .9), inset 1px 1px 1px rgba(255, 255, 255, .82);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+.orb-avatar-page button:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.015);
+}
+
+.orb-avatar-page button:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 9px rgba(39, 117, 153, .16), inset -3px -3px 8px rgba(255, 255, 255, .88);
+}
+
+.orb-trigger-suggestions__chip {
+  background: linear-gradient(145deg, #ffffff, #e8f5fb);
+  color: var(--clay-ink);
+}
+
+.orb-trigger-suggestions__chip span,
+.orb-avatar-page .orb-voice-status__state {
+  color: #087aaf;
+  font-weight: 900;
+}
+
+.orb-avatar-page .orb-voice-status__transcript,
+.orb-avatar-page .orb-voice-status__response,
+.orb-avatar-page .voice-workflow__answer {
+  color: var(--clay-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .orb-avatar-page:not(.is-activity-presentation) .voice-workflow__answer { border-radius: 14px; }
+}
+
+/* Keep the Orb itself in its original sea-blue visual system. */
+#root .orb-avatar[role='button'],
+#root .orb-avatar[role='button']:hover,
+#root .orb-avatar[role='button']:active {
+  border: 0 !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(ellipse 65% 25% at 50% 49%, rgba(255,255,255,.86) 0 28%, rgba(255,255,255,.38) 60%, transparent 78%),
+    radial-gradient(circle at 50% 10%, #2798c8 0 13%, #48b1d6 35%, #76cce8 67%, #c9eff8 100%) !important;
+  box-shadow:
+    0 22px 40px rgba(39,152,200,.18),
+    inset 0 -20px 28px rgba(72,177,214,.13),
+    inset 0 5px 12px rgba(255,255,255,.55) !important;
+  color: inherit !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+#root .orb-avatar.is-speaking[role='button'] {
+  background:
+    radial-gradient(ellipse 66% 25% at 50% 49%, color-mix(in srgb, var(--country-secondary) 48%, white) 0 28%, color-mix(in srgb, var(--country-secondary) 22%, white) 58%, transparent 78%),
+    radial-gradient(circle at 50% 10%, color-mix(in srgb, var(--country-primary) 38%, white) 0 14%, color-mix(in srgb, var(--country-primary) 52%, white) 42%, color-mix(in srgb, var(--country-primary) 44%, white) 68%, color-mix(in srgb, var(--country-accent) 16%, white) 100%) !important;
+}
+
+#root .orb-avatar.is-listening[role='button'] {
+  box-shadow:
+    0 0 0 8px rgba(118, 204, 232, .16),
+    0 0 32px 12px rgba(39, 152, 200, .18),
+    inset 0 -20px 28px rgba(72, 177, 214, .13),
+    inset 0 5px 12px rgba(255,255,255,.55) !important;
+}
+
+/* Enhanced 3D glass depth for the original sea-blue Orb. */
+#root .orb-avatar {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 62% 22% at 50% 50%, rgba(255,255,255,.94) 0 17%, rgba(238,253,255,.68) 37%, rgba(255,255,255,.16) 62%, transparent 78%),
+    radial-gradient(circle at 30% 22%, rgba(255,255,255,.74) 0 2%, rgba(255,255,255,.24) 9%, transparent 24%),
+    radial-gradient(circle at 50% 116%, rgba(10,102,156,.34) 0 23%, transparent 52%),
+    radial-gradient(circle at 53% 8%, #40add5 0 14%, #2496c7 39%, #69c7e4 67%, #c7eff8 100%) !important;
+  box-shadow:
+    0 25px 48px rgba(27,132,176,.25),
+    0 8px 18px rgba(91,199,232,.20),
+    inset 0 -27px 31px rgba(10,108,159,.22),
+    inset 0 8px 15px rgba(255,255,255,.62),
+    inset 10px 0 17px rgba(255,255,255,.12),
+    inset -11px 2px 22px rgba(0,102,156,.14) !important;
+}
+
+#root .orb-avatar::before {
+  z-index: 1;
+  inset: 7% 11% 42% 13%;
+  background: radial-gradient(ellipse at 37% 25%, rgba(255,255,255,.92), rgba(255,255,255,.3) 38%, transparent 69%);
+  filter: blur(4px);
+  opacity: .9;
+  pointer-events: none;
+}
+
+#root .orb-avatar::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 2px;
+  border-radius: inherit;
+  border: 1px solid rgba(255,255,255,.48);
+  box-shadow: inset 0 0 0 2px rgba(18,145,194,.08), inset 0 -4px 8px rgba(6,89,142,.14);
+  pointer-events: none;
+}
+
+#root .orb-avatar.is-listening {
+  box-shadow:
+    0 0 0 8px rgba(118, 204, 232, .16),
+    0 0 38px 15px rgba(39, 152, 200, .22),
+    0 25px 48px rgba(27,132,176,.25),
+    inset 0 -27px 31px rgba(10,108,159,.22),
+    inset 0 8px 15px rgba(255,255,255,.62) !important;
+}
+
+/* Richer sea-blue colorway for the 3D Orb. */
+#root .orb-avatar[role='button'],
+#root .orb-avatar[role='button']:hover,
+#root .orb-avatar[role='button']:active {
+  background:
+    radial-gradient(ellipse 62% 22% at 50% 50%, rgba(255,255,255,.94) 0 17%, rgba(224,250,255,.68) 37%, rgba(255,255,255,.13) 62%, transparent 78%),
+    radial-gradient(circle at 30% 22%, rgba(255,255,255,.75) 0 2%, rgba(255,255,255,.24) 9%, transparent 24%),
+    radial-gradient(circle at 50% 116%, rgba(0,66,126,.48) 0 25%, transparent 55%),
+    radial-gradient(circle at 53% 8%, #1aa8dc 0 14%, #057fb8 39%, #32b8e2 67%, #9ee6f6 100%) !important;
+  box-shadow:
+    0 26px 50px rgba(0, 101, 168, .32),
+    0 9px 20px rgba(0, 184, 224, .25),
+    inset 0 -28px 33px rgba(0, 68, 133, .30),
+    inset 0 8px 15px rgba(255,255,255,.62),
+    inset 10px 0 17px rgba(255,255,255,.12),
+    inset -11px 2px 22px rgba(0, 55, 122, .22) !important;
+}
+
+/* Slow ocean-current movement inside the 3D sea-blue Orb. */
+#root .orb-avatar {
+  overflow: hidden;
+}
+
+#root .orb-avatar::before {
+  background:
+    radial-gradient(ellipse 75% 18% at 45% 44%, rgba(255, 255, 255, .5), rgba(196, 246, 255, .2) 42%, transparent 72%),
+    repeating-radial-gradient(ellipse 115% 28% at 48% 56%, rgba(180, 246, 255, .22) 0 2px, rgba(1, 137, 196, .06) 4px 11px, transparent 13px 22px) !important;
+  background-size: 100% 100%, 160% 130% !important;
+  background-position: center, 5% 48% !important;
+  animation: orb-ocean-current 7.5s ease-in-out infinite alternate !important;
+  mix-blend-mode: screen;
+  opacity: .88;
+}
+
+#root .orb-avatar::after {
+  animation: orb-ocean-glint 5.5s ease-in-out infinite !important;
+}
+
+@keyframes orb-ocean-current {
+  0%   { background-position: center, 5% 48%; transform: translateX(-2%) translateY(-1%) rotate(-1deg); }
+  50%  { background-position: center, 54% 57%; transform: translateX(2%) translateY(2%) rotate(1deg); }
+  100% { background-position: center, 96% 44%; transform: translateX(-1%) translateY(-2%) rotate(-.5deg); }
+}
+
+@keyframes orb-ocean-glint {
+  0%, 100% { opacity: .58; transform: translate(-8%, -4%) scale(.94); }
+  50% { opacity: .95; transform: translate(8%, 5%) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .orb-avatar::before,
+  #root .orb-avatar::after { animation: none !important; }
+}
+
+/* Visible rolling wave crests within the Orb. */
+#root .orb-avatar::before {
+  inset: 12% 7% 10% !important;
+  border-radius: 50% !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110'%3E%3Cpath d='M-20 68 Q25 28 70 68 T160 68 T250 68 T340 68 T430 68 V120 H-20Z' fill='%23d7f8ff' fill-opacity='.42'/%3E%3Cpath d='M-20 69 Q25 29 70 69 T160 69 T250 69 T340 69 T430 69' fill='none' stroke='%23ffffff' stroke-opacity='.72' stroke-width='3'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 110'%3E%3Cpath d='M-15 77 Q30 43 75 77 T165 77 T255 77 T345 77 T435 77 V120 H-15Z' fill='%23008bc5' fill-opacity='.3'/%3E%3Cpath d='M-15 77 Q30 43 75 77 T165 77 T255 77 T345 77 T435 77' fill='none' stroke='%2399eaff' stroke-opacity='.7' stroke-width='2'/%3E%3C/svg%3E") !important;
+  background-repeat: repeat-x, repeat-x !important;
+  background-size: 180% 54%, 150% 47% !important;
+  background-position: 0 26%, 25% 67% !important;
+  mix-blend-mode: screen !important;
+  opacity: .96 !important;
+  animation: orb-visible-waves 5.8s linear infinite !important;
+}
+
+#root .orb-avatar::after {
+  background: radial-gradient(ellipse 58% 18% at 50% 50%, rgba(255,255,255,.82), rgba(213,249,255,.22) 52%, transparent 75%) !important;
+  animation: orb-ocean-glint 4.8s ease-in-out infinite !important;
+}
+
+@keyframes orb-visible-waves {
+  from { background-position: 0 26%, 25% 67%; transform: translateY(0); }
+  to { background-position: -180% 26%, -125% 67%; transform: translateY(-1.5%); }
+}
+
+/* Photographic rolling-water layer based on the supplied ocean reference. */
+#root .orb-avatar::before {
+  inset: 6% !important;
+  border-radius: 50% !important;
+  background-image:
+    linear-gradient(180deg, rgba(0, 124, 183, .12), rgba(0, 54, 116, .24)),
+    url('/orb-assets/ocean-water-texture.png') !important;
+  background-repeat: no-repeat, repeat-x !important;
+  background-size: 100% 100%, 210% auto !important;
+  background-position: center, 0% 48% !important;
+  filter: saturate(1.25) contrast(1.08) brightness(1.04) !important;
+  mix-blend-mode: normal !important;
+  opacity: .92 !important;
+  animation: orb-textured-ocean 11s ease-in-out infinite alternate !important;
+}
+
+#root .orb-avatar::after {
+  background:
+    radial-gradient(ellipse 54% 18% at 50% 48%, rgba(255,255,255,.88), rgba(213,249,255,.3) 48%, transparent 74%),
+    linear-gradient(125deg, rgba(255,255,255,.38), transparent 31%) !important;
+  mix-blend-mode: screen !important;
+}
+
+@keyframes orb-textured-ocean {
+  0% { background-position: center, 0% 44%; transform: scale(1.04) translate(-2%, 1%); }
+  45% { background-position: center, 45% 55%; transform: scale(1.10) translate(1%, -1%); }
+  100% { background-position: center, 100% 48%; transform: scale(1.06) translate(-1%, 1%); }
+}
+
+/* Keep the ocean texture fully cropped inside the spherical Orb—no image edges. */
+#root .orb-avatar {
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+
+#root .orb-avatar::before {
+  inset: 0 !important;
+  border-radius: inherit !important;
+  clip-path: circle(50% at 50% 50%) !important;
+  background-image:
+    linear-gradient(180deg, rgba(0, 132, 190, .12), rgba(0, 47, 112, .28)),
+    url('/orb-assets/ocean-water-texture.png') !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, 50% 50% !important;
+  transform: scale(1.075) !important;
+  animation: orb-textured-ocean-cropped 9s ease-in-out infinite alternate !important;
+}
+
+@keyframes orb-textured-ocean-cropped {
+  0% { background-position: center, 46% 46%; transform: scale(1.075) translate(-1.2%, .8%); }
+  50% { background-position: center, 54% 51%; transform: scale(1.12) translate(1.1%, -1%); }
+  100% { background-position: center, 48% 55%; transform: scale(1.09) translate(-.7%, .9%); }
+}
+
+/* Full-bleed ocean: overscan the texture so the Orb never exposes an edge. */
+#root .orb-avatar::before {
+  inset: -14% !important;
+  clip-path: none !important;
+  background-size: 100% 100%, 128% auto !important;
+  background-position: center, 50% 50% !important;
+  transform: none !important;
+  animation: orb-water-drift 12s ease-in-out infinite alternate !important;
+}
+
+@keyframes orb-water-drift {
+  0% { background-position: center, 42% 46%; }
+  50% { background-position: center, 57% 53%; }
+  100% { background-position: center, 47% 58%; }
+}
+
+/* A ripple begins at the center and expands evenly in every direction. */
+#root .orb-avatar::after {
+  inset: -3% !important;
+  border-radius: 50% !important;
+  background-image:
+    radial-gradient(ellipse at center,
+      transparent 0 42%,
+      rgba(230, 253, 255, .05) 43% 48%,
+      rgba(255, 255, 255, .68) 49% 50.5%,
+      rgba(37, 184, 228, .25) 51% 54%,
+      transparent 55% 61%,
+      rgba(197, 247, 255, .48) 62% 63.5%,
+      transparent 64% 100%),
+    radial-gradient(ellipse 52% 17% at 50% 49%, rgba(255,255,255,.62), rgba(213,249,255,.16) 52%, transparent 74%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 0% 0%, 100% 100% !important;
+  background-position: center !important;
+  mix-blend-mode: screen !important;
+  animation: orb-center-out-ripple 4.6s cubic-bezier(.18,.62,.32,1) infinite !important;
+}
+
+@keyframes orb-center-out-ripple {
+  0% { background-size: 0% 0%, 100% 100%; opacity: 0; }
+  9% { background-size: 16% 16%, 100% 100%; opacity: .9; }
+  72% { background-size: 170% 170%, 100% 100%; opacity: .55; }
+  100% { background-size: 210% 210%, 100% 100%; opacity: 0; }
+}
+
+/* The water image must cover the complete Orb surface; never letterbox. */
+#root .orb-avatar::before {
+  background-color: #078cc4 !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+}
+
+/* Glass shell above the ocean, preserving the original 3D Orb depth. */
+#root .orb-avatar {
+  border: 7px solid rgba(194, 244, 255, .8) !important;
+  box-shadow:
+    0 22px 46px rgba(0, 99, 166, .3),
+    0 0 0 2px rgba(255,255,255,.38),
+    inset 0 22px 25px rgba(255,255,255,.48),
+    inset 0 -28px 34px rgba(0, 49, 116, .43),
+    inset 16px 0 21px rgba(255,255,255,.19),
+    inset -18px 4px 27px rgba(0, 38, 96, .27) !important;
+}
+
+#root .orb-avatar::after {
+  background-image:
+    radial-gradient(ellipse at center,
+      transparent 0 42%,
+      rgba(230, 253, 255, .05) 43% 48%,
+      rgba(255, 255, 255, .68) 49% 50.5%,
+      rgba(37, 184, 228, .25) 51% 54%,
+      transparent 55% 61%,
+      rgba(197, 247, 255, .48) 62% 63.5%,
+      transparent 64% 100%),
+    radial-gradient(ellipse 52% 17% at 50% 49%, rgba(255,255,255,.68), rgba(213,249,255,.18) 52%, transparent 74%),
+    radial-gradient(ellipse 38% 23% at 28% 18%, rgba(255,255,255,.65), rgba(255,255,255,.16) 43%, transparent 75%),
+    linear-gradient(135deg, rgba(255,255,255,.25), transparent 28%, transparent 72%, rgba(0,48,113,.16)) !important;
+  background-repeat: no-repeat !important;
+  background-size: 0% 0%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-position: center !important;
+  border-radius: inherit !important;
+}
+
+@keyframes orb-center-out-ripple {
+  0% { background-size: 0% 0%, 100% 100%, 100% 100%, 100% 100%; opacity: 0; }
+  9% { background-size: 16% 16%, 100% 100%, 100% 100%, 100% 100%; opacity: .92; }
+  72% { background-size: 170% 170%, 100% 100%, 100% 100%, 100% 100%; opacity: .58; }
+  100% { background-size: 210% 210%, 100% 100%, 100% 100%, 100% 100%; opacity: 0; }
+}
+
+/* One cinematic caption line at a time, plus an optional typed command path. */
+.orb-voice-status__response {
+  max-width: min(720px, 92vw);
+  min-height: 3.2em;
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  line-height: 1.45;
+  animation: orb-caption-in .34s ease-out both;
+}
+
+.orb-type-trigger {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid rgba(32, 146, 207, .5);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff, #e5f6fc);
+  color: #075b89;
+  font-weight: 750;
+  box-shadow: 5px 5px 12px rgba(22, 105, 146, .14), -4px -4px 10px #fff;
+  cursor: pointer;
+}
+
+.orb-transcript-edit {
+  border: 0;
+  background: transparent;
+  color: #087aaf;
+  font: 700 13px/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.orb-transcript-edit:focus-visible {
+  outline: 2px solid #148ed0;
+  outline-offset: 3px;
+}
+.orb-transcript-choices {
+  width: min(640px, 92vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.orb-transcript-choices button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid rgba(33, 127, 170, .25);
+  border-radius: 14px;
+  background: #fff;
+  color: #102a3d;
+  font: 700 14px/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.orb-transcript-choices button:hover,
+.orb-transcript-choices button:focus-visible {
+  background: #e5f5fc;
+  outline-color: #148ed0;
+}
+.orb-type-form {
+  width: min(640px, 92vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.orb-type-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(80, 147, 178, .25);
+  border-radius: 14px;
+  background: #fff;
+  color: #101827;
+  font: inherit;
+}
+
+.orb-type-form button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #148ed0;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.orb-type-form button[type='button'] { background: #e9f3f7; color: #17334a; }
+.orb-type-form button:disabled { cursor: not-allowed; opacity: .55; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@keyframes orb-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+  .orb-type-form { grid-template-columns: 1fr 1fr; }
+  .orb-type-form input { grid-column: 1 / -1; }
+}
+
+/* The WebGL canvas supplies the ocean and glass only after it has mounted.
+   Keeping the CSS art visible beforehand also provides the iPad/WebKit
+   fallback when a GPU canvas is intentionally unavailable. */
+#root .glass-ocean-orb:has(canvas) {
+  background: transparent !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+#root .glass-ocean-orb:has(canvas)::before,
+#root .glass-ocean-orb:has(canvas)::after {
+  content: none !important;
+  display: none !important;
+}
+
+#root .glass-ocean-orb canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Hidden-until-requested text chat, matching the full-width Orb input treatment. */
+.orb-type-form {
+  width: min(1360px, 94vw) !important;
+  grid-template-columns: minmax(0, 1fr) 48px 48px !important;
+  align-items: center;
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #e7f7fc);
+  box-shadow: inset 3px 3px 9px rgba(63, 133, 163, .13), inset -4px -4px 10px #fff, 8px 8px 20px rgba(38, 105, 137, .12);
+}
+
+.orb-type-form input {
+  min-height: 50px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-weight: 650;
+}
+
+.orb-type-form button {
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border-radius: 15px !important;
+}
+
+.orb-type-form button[type='button'] { font-size: .72rem; }
+
+/* Direct map requests use the same immersive presentation as activities. */
+.orb-avatar-page.is-map-presentation {
+  min-height: 100dvh;
+  background: #071a2a;
+}
+
+.orb-avatar-page.is-map-presentation .orb-top-actions {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 60;
+}
+
+.orb-avatar-page.is-map-presentation .orb-avatar-stage {
+  min-height: 0;
+  padding: 0;
+}
+
+.orb-avatar-page.is-map-presentation .glass-ocean-orb {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  width: clamp(60px, 7vw, 92px) !important;
+  height: clamp(60px, 7vw, 92px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  z-index: 60;
+}
+
+.orb-avatar-page.is-map-presentation .orb-voice-status {
+  display: none;
+}
+
+.orb-avatar-page.is-map-presentation .voice-workflow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-card.is-fullscreen-map {
+  width: 100%;
+  height: 100dvh;
+  max-width: none !important;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #071a2a !important;
+  box-shadow: none !important;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-card.is-fullscreen-map > div {
+  height: 100%;
+  border-radius: 0 !important;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-frame {
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-card.is-fullscreen-map > button {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 61;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+
+/* Direct-map fallback controls remain visible even if an embed provider fails. */
+.orb-avatar-page.is-map-presentation .voice-map-actions {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-title {
+  max-width: min(42vw, 380px);
+  overflow: hidden;
+  color: #102338;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-actions button {
+  margin: 0 !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 560px) {
+  .orb-avatar-page.is-map-presentation .voice-map-actions { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+  .orb-avatar-page.is-map-presentation .voice-map-title { max-width: 44vw; }
+}
+
+/* Activity routes become a full-screen map slide between imagery. */
+.activity-image-slider__route {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+  background: #dff4f8;
+}
+
+.activity-image-slider__route iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.activity-image-slider__route span {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  padding: .62rem .95rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #11263a;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.activity-image-slider.is-route-active .activity-image-slider__route { opacity: 1; pointer-events: auto; }
+.activity-image-slider.is-route-active .activity-image-slider__image,
+.activity-image-slider.is-route-active .activity-image-slider__wash { opacity: 0; }
+.activity-image-slider.is-route-active .activity-image-slider__credit { display: none; }
+
+/* The compact avatar has the same footprint in immersive activity and map views. */
+.orb-avatar-stage.is-activity-presentation .glass-ocean-orb,
+.orb-avatar-page.is-map-presentation .glass-ocean-orb {
+  width: clamp(60px, 7vw, 92px) !important;
+  height: clamp(60px, 7vw, 92px) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+.orb-avatar-stage { position: relative; }
+
+.orb-stop-listening.is-default {
+  position: absolute;
+  top: var(--orb-control-top);
+  left: calc(50% + var(--orb-idle-size) / 2 + var(--orb-control-gap));
+}
+
+.orb-stop-listening {
+  position: fixed;
+  z-index: 161;
+  top: max(26px, calc(env(safe-area-inset-top) + 12px));
+  left: max(84px, calc(env(safe-area-inset-left) + 82px));
+  display: inline-grid;
+  box-sizing: border-box;
+  width: var(--orb-stop-size);
+  height: var(--orb-stop-size);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 0;
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 50%;
+  background: rgba(8, 31, 51, .86);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(0,0,0,.24);
+  cursor: pointer;
+}
+
+.orb-type-trigger {
+  position: fixed;
+  z-index: 161;
+  top: calc(max(14px, env(safe-area-inset-top)) + clamp(60px, 7vw, 92px) - 17px);
+  left: calc(max(14px, env(safe-area-inset-left)) + clamp(60px, 7vw, 92px) - 17px);
+  display: inline-grid;
+  box-sizing: border-box;
+  width: var(--orb-keyboard-size);
+  height: var(--orb-keyboard-size);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  line-height: 0;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  background: #e7f7fc;
+  color: #102c42;
+  box-shadow: 0 5px 16px rgba(16, 76, 108, .28);
+  cursor: pointer;
+}
+
+.orb-stop-listening svg {
+  width: var(--orb-stop-icon-size);
+  height: var(--orb-stop-icon-size);
+}
+
+.orb-type-trigger svg {
+  display: block;
+  width: var(--orb-keyboard-icon-size);
+  height: var(--orb-keyboard-icon-size);
+}
+
+.orb-type-trigger:hover,
+.orb-type-trigger:focus-visible {
+  background: #fff;
+  outline-color: #148ed0;
+}
+
+.orb-type-trigger.is-default {
+  position: absolute;
+  top: calc(var(--orb-idle-size) - var(--orb-keyboard-size));
+  left: calc(50% + var(--orb-idle-size) / 2 + var(--orb-control-gap));
+}
+
+.orb-avatar-stage.is-activity-presentation .orb-type-form {
+  width: min(540px, 92vw) !important;
+}
+
+@media (max-width: 560px) {
+  .orb-avatar-page {
+    --orb-stop-size: 26px;
+    --orb-keyboard-size: 32px;
+    --orb-stop-icon-size: 12px;
+    --orb-keyboard-icon-size: 16px;
+  }
+}
+/* A direct full-screen map has no text/message card overlay. */
+.orb-avatar-page.is-map-presentation .orb-voice-status,
+.orb-avatar-page.is-map-presentation .voice-workflow__answer,
+.orb-avatar-page.is-map-presentation .voice-map-actions,
+.orb-avatar-page.is-map-presentation .voice-map-card.is-fullscreen-map > div + .voice-map-actions {
+  display: none !important;
+}
+
+.orb-avatar-page.is-map-presentation .voice-map-card.is-fullscreen-map,
+.orb-avatar-page.is-map-presentation .voice-workflow {
+  background: transparent !important;
+}
+
+/* The input appears over an immersive map only after the typing button is pressed. */
+.orb-avatar-page.is-map-presentation.is-typing .orb-voice-status {
+  display: grid !important;
+  position: fixed;
+  z-index: 180;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(760px, calc(100vw - 24px));
+  padding: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  box-shadow: none;
+}
+
+.orb-avatar-page.is-map-presentation.is-typing .orb-voice-status > :not(.orb-type-form) {
+  display: none !important;
+}
+
+.orb-avatar-page.is-map-presentation.is-typing .orb-type-form {
+  width: 100% !important;
+  margin: 0;
+}
+/* Keep every caption legible over immersive activity imagery. */
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__state,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__transcript,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__response,
+.orb-avatar-stage.is-activity-presentation .orb-voice-status__response * {
+  color: #fff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .72);
+}
+
+.activity-image-slider__route-label {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  width: min(92vw, 32rem);
+  transform: translateX(-50%);
+  text-align: center;
+}
+.activity-image-slider__route-label span,
+.activity-image-slider__route-label small {
+  display: block;
+  max-width: 100%;
+  padding: .58rem .9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #11263a;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+.activity-image-slider__route-label small { font-size: .78rem; white-space: normal; }
+.activity-image-slider__route-label button {
+  border: 1px solid #1685d1;
+  border-radius: 999px;
+  padding: .58rem .95rem;
+  background: #fff;
+  color: #0f5c94;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+.activity-image-slider__route-label button:disabled { cursor: wait; opacity: .72; }
+
+/* Spoken commands pause for correction before any request is processed. */
+.orb-transcript-confirmation {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  text-align: center;
+}
+
+.orb-transcript-confirmation .orb-voice-status__transcript {
+  max-width: 100%;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.orb-transcript-confirmation__timer {
+  color: #087aaf;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.orb-transcript-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.orb-transcript-confirmation__actions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(33, 127, 170, .25);
+  border-radius: 999px;
+  background: #e8f6fc;
+  color: #102a3d;
+  font: 800 13px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.orb-transcript-confirmation__actions button {
+  background: #087aaf;
+  color: #fff;
+}
+
+.orb-transcript-confirmation .orb-transcript-choices {
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* A full-screen map remains unobstructed except for the temporary confirmation controls. */
+.orb-avatar-page.is-map-presentation.is-confirming .orb-voice-status {
+  display: grid !important;
+  position: fixed;
+  z-index: 180;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(580px, calc(100vw - 24px));
+  padding: 0;
+  transform: translateX(-50%);
+  background: transparent;
+  box-shadow: none;
+}
+
+.orb-avatar-page.is-map-presentation.is-confirming .orb-voice-status__state,
+.orb-avatar-page.is-map-presentation.is-confirming .orb-voice-status__transcript,
+.orb-avatar-page.is-map-presentation.is-confirming .orb-transcript-confirmation__timer {
+  color: #fff !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .9);
+}
+
+/* Center the content group; reserve equal space above/below for fixed controls.
+   Taller content expands the page naturally, so its top remains reachable. */
+.orb-avatar-page:not(.is-map-presentation):has(.voice-workflow) {
+  --orb-content-clearance: calc(max(14px, env(safe-area-inset-top)) + var(--orb-display-size) + 16px);
+  align-content: center;
+  justify-items: center;
+  padding-block: var(--orb-content-clearance);
+}
+
+.orb-avatar-stage:not(.is-map-presentation):has(.voice-workflow) {
+  position: relative;
+  z-index: 10;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  width: min(100%, 1100px);
+  padding: 0;
+  margin-inline: auto;
+}
+
+.orb-avatar-stage:not(.is-map-presentation):has(.voice-workflow) .voice-workflow {
+  order: 2;
+  width: 100%;
+  margin: 0;
+}
+
+.orb-avatar-stage:not(.is-map-presentation):has(.voice-workflow) .orb-voice-status {
+  order: 3;
+}
+
+/* Shared anchors: stop at the top-right, keyboard at the bottom-right. */
+.orb-avatar-page:is(.is-activity-presentation, .is-map-presentation, :has(.voice-workflow)) {
+  --orb-stop-size: clamp(26px, calc(var(--orb-display-size) * 30 / 92), 30px);
+  --orb-keyboard-size: clamp(32px, calc(var(--orb-display-size) * 36 / 92), 36px);
+  --orb-stop-icon-size: clamp(12px, calc(var(--orb-display-size) * 14 / 92), 14px);
+  --orb-keyboard-icon-size: clamp(16px, calc(var(--orb-display-size) * 18 / 92), 18px);
+}
+
+.orb-avatar-page:is(.is-activity-presentation, .is-map-presentation, :has(.voice-workflow)) .orb-avatar {
+  position: fixed;
+  z-index: 151;
+  top: max(14px, env(safe-area-inset-top));
+  right: auto;
+  left: max(14px, env(safe-area-inset-left));
+  width: var(--orb-display-size) !important;
+  height: var(--orb-display-size) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0;
+}
+
+.orb-avatar-page:is(.is-activity-presentation, .is-map-presentation, :has(.voice-workflow)) .orb-stop-listening {
+  position: fixed;
+  z-index: 161;
+  top: calc(max(14px, env(safe-area-inset-top)) + var(--orb-control-top));
+  right: auto;
+  left: calc(max(14px, env(safe-area-inset-left)) + var(--orb-display-size) + var(--orb-control-gap));
+  width: var(--orb-stop-size);
+  height: var(--orb-stop-size);
+}
+
+.orb-avatar-page:is(.is-activity-presentation, .is-map-presentation, :has(.voice-workflow)) .orb-type-trigger {
+  position: fixed;
+  z-index: 161;
+  top: calc(max(14px, env(safe-area-inset-top)) + var(--orb-display-size) - var(--orb-keyboard-size));
+  right: auto;
+  left: calc(max(14px, env(safe-area-inset-left)) + var(--orb-display-size) + var(--orb-control-gap));
+}
+
+.orb-avatar-page.is-activity-presentation .orb-trigger-suggestions,
+.orb-avatar-page.is-map-presentation .orb-trigger-suggestions,
+.orb-avatar-page:not(.is-activity-presentation):not(.is-map-presentation):has(.voice-workflow) .orb-trigger-suggestions {
+  display: none !important;
+}
+
+.orb-avatar-page:not(.is-activity-presentation):not(.is-map-presentation):has(.voice-workflow) .voice-workflow {
+  justify-self: center;
+  width: min(100%, 1100px);
+  margin-inline: auto;
+}
+
+.orb-avatar-page.is-activity-presentation .voice-workflow {
+  justify-self: center;
+  margin-inline: auto;
+}
+
+/* Quick actions return on the idle screen; navigation stays available. */
+.orb-avatar-page:has(.voice-workflow) .orb-trigger-suggestions {
+  display: none !important;
+}
+
+.orb-avatar-page:not(.is-activity-presentation):not(.is-map-presentation):has(.voice-workflow) .voice-workflow {
+  margin-inline: auto;
+}
+/* The body-level navigation stays above every presentation surface. */
+.orb-top-actions {
+  position: fixed !important;
+  top: max(14px, env(safe-area-inset-top)) !important;
+  right: max(14px, env(safe-area-inset-right)) !important;
+  z-index: 1200 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Keep the fixed navigation controls in their own, tappable layer on iPad
+   Safari.  Content using transforms (the wallet card in particular) otherwise
+   competes with fixed controls in WebKit's compositing order. */
+@media (hover: none) and (pointer: coarse) {
+  .orb-top-actions {
+    z-index: 2147483000 !important;
+    isolation: isolate;
+    pointer-events: auto;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  .orb-top-actions .orb-top-icon {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -1,0 +1,60 @@
+.orb-bills-component{--theme-bg:#fff;--theme-surface:#fff;--theme-surface-strong:#f8fafc;--theme-text:#111827;--theme-text-soft:#111827;--theme-text-muted:#374151;--theme-border:#d7dee8;--ink:#111827;--muted:#374151;min-height:0;background:transparent;color:#111827;}
+.orb-bills-component .orb-bills-shell{max-width:760px;padding:0;margin:0 auto;}
+.orb-income-card-container{display:flex;justify-content:center;width:100%;}
+.orb-bills-component .income-planner-card{box-sizing:border-box;max-height:none;box-shadow:0 16px 48px #17211d18;}
+.orb-bills-component .income-source-list>div{gap:16px;}
+@media(max-width:580px){.orb-income-card-container .mini-finance-form>div{flex-wrap:wrap;}.orb-income-card-container .mini-finance-form input{flex-basis:100%;}.orb-income-card-container .income-planner-card{padding:20px;}}
+.orb-bills-component .orb-bills-summary{grid-template-columns:1fr;margin-bottom:18px;}
+.orb-bills-component .orb-bills-form-card{margin:0 auto;}
+.orb-bills-component .internal-ai-advice{display:flex;gap:9px;align-items:flex-start;margin-top:16px;padding:12px 13px;border-radius:13px;background:var(--theme-accent-soft,#edf8f2);color:var(--theme-text,var(--ink));}
+.orb-bills-component .internal-ai-advice>span{color:var(--theme-accent,var(--green));font-weight:800;}
+.orb-bills-component .internal-ai-advice strong{display:block;font-size:11px;}
+.orb-bills-component .internal-ai-advice p{margin:4px 0 0;font-size:11px;line-height:1.45;color:var(--theme-text,var(--ink));}
+.orb-bills-component .orb-bills-list{margin-top:18px;}
+.orb-bills-component .orb-bills-inline-warning{margin:0 0 14px;padding:10px 12px;border:1px solid var(--theme-border,#dfe6e1);border-radius:11px;background:var(--theme-surface-strong,#f8faf8);color:var(--theme-text-muted,#718078);font-size:12px;}
+.orb-bills-component .orb-bill-specialist{margin:0 auto;}
+.orb-bills-component .orb-bill-specialist .internal-ai-advice{margin:20px 0 14px;}
+.orb-bills-component .orb-bill-detail-backdrop{z-index:120;}
+.orb-bills-component .orb-bill-detail{width:min(520px,100%);}
+.orb-bills-component .orb-bill-detail .icon-button{justify-self:end;}
+.orb-bills-component .row-arrow{font-size:28px;line-height:1;display:grid;place-items:center;padding:0;}
+.orb-bills-component .bill-modal,.orb-bills-component .savings-pop-card{color:var(--theme-text,var(--ink));}
+.orb-bills-component .bill-modal label{color:var(--theme-text,var(--ink));}
+.orb-bills-component .drill-modal,
+.orb-bills-component .drill-modal>header,
+.orb-bills-component .drill-body,
+.orb-bills-component .drill-modal>footer,
+.orb-bills-component .question-card,
+.orb-bills-component .bills-quick-chat,
+.orb-bills-component .bills-quick-chat-messages .ai,
+.orb-bills-component .bill-modal,
+.orb-bills-component .savings-pop-card,
+.orb-bills-component .expense-pop-card,
+.orb-bills-component .panel,
+.orb-bills-component .balance-card,
+.orb-bills-component .insight-card,
+.orb-bills-component .bill-row,
+.orb-bills-component .metric-grid>div,
+.orb-bills-component .advice-list>div{background:#fff;color:#111827;}
+.orb-bills-component .drill-modal h2,
+.orb-bills-component .drill-modal h3,
+.orb-bills-component .drill-modal strong,
+.orb-bills-component .drill-field>span,
+.orb-bills-component .drill-check,
+.orb-bills-component .bills-quick-chat strong,
+.orb-bills-component .bills-quick-chat-messages p,
+.orb-bills-component .bill-modal h2,
+.orb-bills-component .bill-modal h3,
+.orb-bills-component .bill-row strong{color:#111827;font-weight:800;}
+.orb-bills-component .drill-modal p,
+.orb-bills-component .drill-modal small,
+.orb-bills-component .drill-modal label,
+.orb-bills-component .drill-modal span,
+.orb-bills-component .bills-quick-chat small{color:#111827;font-weight:600;}
+.orb-bills-component .drill-field input,
+.orb-bills-component .drill-field textarea,
+.orb-bills-component .bills-quick-chat input{background:#fff;color:#111827;font-weight:600;}
+.orb-bills-component .bills-quick-chat-messages .user{background:var(--theme-accent,#0c7a5b);color:#fff;}
+.orb-bills-component .bills-quick-chat-messages .user,
+.orb-bills-component .drill-primary{color:#fff;}
+@media (max-width:700px){.orb-bills-component .bill-row{grid-template-columns:40px minmax(0,1fr) 82px 25px;}.orb-bills-component .bill-due{display:none;}.orb-bills-component .bill-amount{text-align:right;}.orb-bills-component .panel,.orb-bills-component .balance-card{padding:20px;}}
