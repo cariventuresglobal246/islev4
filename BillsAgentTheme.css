@@ -1,0 +1,251 @@
+.bills-page {
+  --ink: var(--theme-text);
+  --muted: var(--theme-text-muted);
+  --green: var(--theme-accent);
+  --green2: var(--theme-accent-strong);
+  --cream: var(--theme-surface-strong);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+}
+
+.bills-page h1,
+.bills-page h2,
+.bills-page h3,
+.bills-page strong,
+.bills-page .bills-brand strong,
+.bills-page .modal-title h2,
+.bills-page .expense-pop-header h2 {
+  font-family: var(--theme-font-display, var(--theme-font-body, system-ui, sans-serif));
+}
+
+.bills-topbar {
+  background: var(--theme-nav-bg);
+  color: var(--theme-nav-text);
+  border-bottom-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+.bills-brand {
+  color: var(--theme-nav-text);
+}
+
+.bills-brand small,
+.welcome-row > div > p:last-child,
+.panel-heading p,
+.bill-name span,
+.bill-due span,
+.tool-card small,
+.disclaimer {
+  color: var(--theme-text-muted);
+}
+
+.brand-mark,
+.primary-button,
+.reminder-toggle input:checked + i,
+.expense-appliance-action > span:first-child {
+  background: linear-gradient(145deg, var(--theme-accent), var(--theme-accent-strong));
+  color: var(--theme-surface);
+}
+
+.avatar {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.bills-page .icon-button,
+.country-pill,
+.bills-tools-button,
+.text-button,
+.row-arrow {
+  color: var(--theme-text);
+}
+
+.bills-page .icon-button,
+.country-pill {
+  background: var(--theme-surface-strong);
+  border-color: var(--theme-border);
+}
+
+.bills-tools-button {
+  background: var(--theme-accent-soft);
+  border-color: color-mix(in srgb, var(--theme-accent) 40%, var(--theme-border));
+  color: var(--theme-accent);
+}
+
+.balance-card,
+.insight-card,
+.panel,
+.tool-card,
+.quick-prompts button,
+.bill-modal,
+.bill-drill-picker,
+.expense-pop-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+.insight-card,
+.agent-card {
+  background:
+    linear-gradient(135deg, var(--theme-accent-soft), transparent 65%),
+    var(--theme-surface);
+}
+
+.insight-icon,
+.agent-orbit,
+.progress-track i {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.balance-card > span,
+.balance-card > small,
+.summary-label,
+.insight-card p,
+.insight-card span {
+  color: var(--theme-text-muted);
+}
+
+.progress-track,
+.bill-list,
+.bill-row {
+  border-color: var(--theme-border);
+}
+
+.progress-track {
+  background: var(--theme-surface-strong);
+}
+
+.progress-track i {
+  background: linear-gradient(90deg, var(--theme-accent), var(--theme-accent-strong));
+}
+
+.text-button,
+.eyebrow {
+  color: var(--theme-accent);
+}
+
+.bill-icon.blue,
+.bill-icon.gold,
+.bill-icon.violet,
+.bill-icon.green,
+.bill-icon.coral,
+.bill-icon.teal,
+.tool-icon.blue,
+.tool-icon.gold,
+.tool-icon.violet,
+.tool-icon.green,
+.tool-icon.coral,
+.tool-icon.teal {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.reminder-toggle,
+.tool-card,
+.bill-drill-options > button,
+.expense-pop-summary > div,
+.expense-items-heading,
+.expense-agent-action {
+  background: var(--theme-surface-strong);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+.reminder-toggle > i {
+  background: color-mix(in srgb, var(--theme-text-muted) 35%, var(--theme-surface));
+}
+
+.tool-card:hover,
+.bill-drill-options > button:hover {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  box-shadow: var(--theme-shadow);
+}
+
+.modal-backdrop,
+.bills-tools-overlay {
+  background: color-mix(in srgb, var(--theme-text) 38%, transparent);
+}
+
+.bill-modal label {
+  color: var(--theme-text-soft);
+}
+
+.bill-modal input {
+  color: var(--theme-text);
+  background: var(--theme-surface-strong);
+  border-color: var(--theme-border);
+}
+
+.bill-modal input:focus {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px var(--theme-accent-soft);
+}
+
+.bills-toast {
+  background: var(--theme-nav-bg);
+  color: var(--theme-nav-text);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+.bills-agent-launcher {
+  background: var(--theme-nav-bg);
+  color: var(--theme-nav-text);
+  border-color: var(--theme-border);
+  box-shadow: var(--theme-shadow);
+}
+
+.bills-agent-launcher > span {
+  background: var(--theme-accent);
+  color: var(--theme-surface);
+}
+
+.bills-tools-close {
+  background: var(--theme-surface-strong);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+.bill-drill-options > button,
+.expense-items-list,
+.expense-item,
+.expense-agent-action {
+  border-color: var(--theme-border);
+}
+
+.expense-list-total,
+.expense-comparison,
+.expense-appliance-action,
+.expense-item-icon {
+  background: var(--theme-accent-soft);
+  color: var(--theme-text);
+}
+
+.expense-appliance-action {
+  border-color: var(--theme-accent);
+}
+
+.expense-comparison strong,
+.expense-item-icon {
+  color: var(--theme-accent);
+}
+
+.expense-empty,
+.expense-item small,
+.expense-items-heading span,
+.expense-appliance-action small,
+.picker-note {
+  color: var(--theme-text-muted);
+}
+
+.bills-page button:focus-visible,
+.bills-page input:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
