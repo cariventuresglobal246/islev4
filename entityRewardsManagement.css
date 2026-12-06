@@ -1,0 +1,80 @@
+.entity-rewards{color:var(--theme-text,#172d40);font-family:Inter,system-ui,sans-serif;min-width:0}
+.entity-rewards *{box-sizing:border-box}
+.entity-rewards-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.entity-rewards-heading h2{font-size:30px;margin:4px 0 8px;letter-spacing:-.035em}
+.entity-rewards-heading p{font-size:11px;letter-spacing:.15em;margin:0;font-weight:750;color:#526577}
+.entity-rewards-heading span{font-size:14px}
+.entity-rewards button,.entity-approver-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #d6e1e9;border-radius:12px;padding:10px 14px;background:#fff;color:#172d40;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.entity-rewards button:disabled{opacity:.55;cursor:wait}
+.entity-rewards :is(button,input,select,textarea,a):focus-visible{outline:3px solid #9c85f2;outline-offset:3px}
+.entity-rewards-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.entity-rewards-tabs button[aria-pressed=true],.entity-rewards button.entity-rewards-primary{color:white;background:linear-gradient(135deg,#7848ee,#5633d4);border-color:transparent}
+.entity-rewards-tabs span{display:grid;place-items:center;min-width:22px;height:22px;border-radius:8px;background:#ffffff26;font-size:11px}
+.entity-rewards-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.entity-rewards-form,.entity-rewards-list{border:1px solid #e0e9ee;border-radius:22px;padding:24px;background:var(--theme-card-bg,#f8fbfd);min-width:0}
+.entity-rewards-form{display:grid;gap:16px;align-content:start}
+.entity-rewards h3{margin:0 0 6px;font-size:18px}
+.entity-rewards label{display:grid;gap:7px;font-size:12px;font-weight:700}
+.entity-rewards input,.entity-rewards select,.entity-rewards textarea{width:100%;min-width:0;background:var(--theme-input-bg,#fff);color:inherit;border:1px solid #d5e1e9;border-radius:11px;padding:12px;font:inherit;font-size:14px}
+.entity-rewards textarea{min-height:90px;resize:vertical}
+.entity-rewards .entity-check{display:flex;align-items:center;gap:8px}
+.entity-rewards .entity-check input{width:17px;height:17px;accent-color:#663be6}
+.entity-rewards small{font-size:12px;color:#536878;line-height:1.6}
+.entity-rewards-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entity-rewards-list article{display:flex;align-items:flex-start;gap:14px;justify-content:space-between;padding:18px 0;border-bottom:1px solid #dde7ed}
+.entity-rewards-list article>div{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.entity-rewards-list article button{flex-shrink:0}
+.entity-rewards-list span{font-size:13px}
+.entity-rewards-list h3:not(:first-child){margin-top:28px}
+.entity-rewards-list p{font-size:13px;line-height:1.6}
+.entity-rewards-error,.entity-rewards-notice{padding:14px 18px;border-radius:12px;font-size:13px}
+.entity-rewards-error{background:#fff1f1;color:#9a2537}
+.entity-rewards-notice{background:#eaf6ef;color:#246047}
+.entity-staff-permissions{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}
+.entity-approver-link{text-decoration:none;margin-bottom:14px}
+.entity-credentials{background:#f0ebff;color:#302051;border:1px solid #d9cdf5;padding:24px;border-radius:18px;margin-bottom:24px;overflow-wrap:anywhere}
+.entity-credentials>div{display:flex;align-items:center;gap:12px}
+.entity-credentials>div button{margin-left:auto}
+.entity-credentials dl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;font-size:14px}
+.entity-credentials dd{margin:0;user-select:text}
+.entity-credentials p{font-size:13px;line-height:1.6}
+.entity-credentials>small{display:block;margin-top:10px}
+@media(max-width:1000px){.entity-rewards-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.entity-rewards-form,.entity-rewards-list{padding:18px}.entity-rewards-pair{grid-template-columns:1fr}.entity-credentials dl{grid-template-columns:1fr}.entity-credentials dt{font-weight:700}.entity-rewards-tabs button{flex:1;padding:10px}.entity-staff-row{flex-wrap:wrap}}
+.entity-reward-record>div:first-child{flex:1}
+.entity-record-actions{display:flex!important;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;flex:0 0 auto}
+.entity-promo-generator,.entity-issue-form{display:grid;gap:12px}
+.entity-promo-generator>button{justify-self:start}
+.entity-promo-code{display:grid;gap:5px;padding:12px 16px;border:1px solid #dfd3ff;border-radius:12px;background:#f4efff;color:#3d2478;max-width:max-content}
+.entity-promo-code code{font-size:16px;font-weight:800;letter-spacing:.05em;overflow-wrap:anywhere}
+.entity-promo-code span{font-size:12px;font-weight:700}
+.entity-issue-form{margin:15px 0 0;padding:16px;border:1px solid #dfd3ff;border-radius:14px;background:#f8f5ff;min-width:0}
+.entity-issue-form button.entity-rewards-primary{justify-self:start}
+.entity-recipient-search{position:relative;display:block}
+.entity-recipient-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#576b7e}
+.entity-recipient-search input{padding-left:40px}
+.entity-recipient-results{display:grid;gap:6px;max-height:220px;overflow:auto}
+.entity-recipient-results button{display:flex;justify-content:flex-start;text-align:left;gap:10px;width:100%;background:#fff}
+.entity-recipient-results button span{display:grid;gap:2px}
+.entity-recipient-picker{display:grid;gap:8px}
+.entity-voucher-recipient{display:grid;gap:8px;padding:16px;border:1px solid #dfd3ff;border-radius:14px;background:#f8f5ff;min-width:0}
+.entity-loyalty-tasks{margin:0;min-width:0;border:1px solid #dfd3ff;border-radius:14px;padding:16px;display:grid;gap:12px}
+.entity-loyalty-tasks legend{font-weight:750;font-size:14px;padding:0 5px}
+.entity-loyalty-tasks p{font-size:12px;line-height:1.6;margin:0}
+.entity-loyalty-task{display:grid;gap:10px;padding:14px;border-radius:12px;background:#f4efff;border:1px solid #e4dafc}
+.entity-loyalty-task header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.entity-loyalty-task header strong{font-size:13px}
+.entity-loyalty-task-summary{display:grid;gap:4px;padding:12px;border:1px solid #e4dafc;border-radius:12px}
+.entity-loyalty-tasks__discounts{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:14px;border:1px solid #d9d2e8;border-radius:12px;background:rgba(255,255,255,.45);display:grid;gap:12px}
+.entity-loyalty-tasks__discounts legend{padding:0 6px}
+.entity-loyalty-tier{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+.entity-loyalty-tier .entity-rewards-pair{min-width:0;gap:10px}
+.entity-loyalty-tier button{white-space:nowrap;padding:10px 14px}
+.entity-loyalty-add-tier{justify-self:start;padding:10px 16px}
+.entity-loyalty-task>label,.entity-loyalty-task input,.entity-loyalty-task textarea{min-width:0;box-sizing:border-box}
+@media(max-width:600px){.entity-loyalty-tier{grid-template-columns:1fr}.entity-loyalty-tier button{justify-self:start}}
+.entity-recipient-picked{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0;font-size:13px}
+.entity-purchase-review{display:grid;gap:5px;padding:15px;border-radius:13px;background:#e8f4ed;color:#20563f}
+.entity-purchase-review span,.entity-purchase-review small{font-size:12px}
+.entity-purchase-review b{font-size:20px}
+@media(max-width:600px){.entity-reward-record{flex-wrap:wrap}.entity-record-actions{width:100%;justify-content:flex-start}}
